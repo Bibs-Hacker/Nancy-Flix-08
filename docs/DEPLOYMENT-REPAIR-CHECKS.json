@@ -1,6 +1,6 @@
 {
-  "appVersion": "8.10.0",
-  "deploymentRevision": "deployfix-2",
+  "appVersion": "8.10.1",
+  "deploymentRevision": "deployfix-3",
   "node": "24.11.1",
   "vercelCLI": "66.6.0",
   "vercelProductionLocalBuild": "passed",

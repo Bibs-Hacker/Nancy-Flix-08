@@ -1,4 +1,4 @@
-NANCYFLIX 8.10.0 — DEPLOYMENT REPAIR 2
+NANCYFLIX 8.10.1 — DEPLOYMENT REPAIR 3
 
 YOUR LOG'S EXACT CAUSE
 The previous build stopped because old API entrypoints remained in GitHub.
@@ -9,7 +9,7 @@ The build verifies the new router and all 13 private handler modules exist,
 then removes obsolete entries ONLY from api in Vercel's temporary build copy.
 It does not delete anything from your GitHub repository or lib/handlers.
 The final output contains ONE function and retains all original API URLs.
-App version remains 8.10.0; deploymentRevision is deployfix-2.
+App version remains 8.10.1; deploymentRevision is deployfix-3.
 
 UPLOAD AND DEPLOY
 1. Extract this ZIP. Upload ALL its contents to your existing repository ROOT,
@@ -24,8 +24,8 @@ UPLOAD AND DEPLOY
 5. Logs may say "Removed ... obsolete API entries from build copy".
    They should then say "Server functions: 1" and Build Completed.
 6. After Ready/Production, open your domain's /version.json and check:
-   version: 8.10.0
-   deploymentRevision: deployfix-2
+   version: 8.10.1
+   deploymentRevision: deployfix-3
 7. Close all installed NANCYFLIX tabs and reopen after the version check succeeds.
 
 TESTED

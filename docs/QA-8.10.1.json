@@ -1,0 +1,19 @@
+{
+  "appVersion": "8.10.1",
+  "deploymentRevision": "deployfix-3",
+  "localNodeRuntime": "22.16.0",
+  "declaredDeploymentNode": "24.x",
+  "classicInlineScriptSyntax": "passed",
+  "projectJsonValidation": "passed",
+  "npmTestSuite": "passed (41 discovery/status checks plus football, SportSRC and router suites)",
+  "npmRunBuild": "passed",
+  "generatedServerFunctions": 1,
+  "privateHandlerModulesRetained": 13,
+  "liveGoogleSignIn": "not tested; requires deployed Firebase auth",
+  "liveAdminClaims": "not tested; requires Firebase service account and real user accounts",
+  "liveFootballProviders": "not tested; requires deployed provider credentials/network",
+  "kidsProviderRegionalAvailability": "not guaranteed; provider and country restrictions apply",
+  "trailerFileDownloads": "not implemented; TMDB records in this project are YouTube IDs, not downloadable media URLs",
+  "fullMovieDownloads": "not implemented; current download feature is poster artwork only",
+  "audioAssets": "15 distinct ambient MP3 files; audio URLs cache-busted for 8.10.1"
+}

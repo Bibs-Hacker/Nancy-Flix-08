@@ -1,11 +1,11 @@
 /* Offline, deterministic static build. No secrets, admin helpers or tests are published. */
 const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'..');const OUTPUT=path.join(ROOT,'public');
-const APP_VERSION='8.10.0';
+const APP_VERSION='8.10.1';
 const config=JSON.parse(fs.readFileSync(path.join(ROOT,'vercel.json'),'utf8'));
 const version=JSON.parse(fs.readFileSync(path.join(ROOT,'version.json'),'utf8'));
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-if(version.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.10.0';"))throw Error('App version must remain 8.10.0');
+if(version.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.10.1';"))throw Error('App version must remain 8.10.1');
 const functions=[];
 function collect(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory())collect(f);else if(/\.(js|ts|mjs|cjs|py|go|rb)$/.test(entry.name))functions.push(path.relative(ROOT,f));}}
 collect(path.join(ROOT,'api'));

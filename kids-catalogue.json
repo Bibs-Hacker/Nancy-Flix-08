@@ -125,5 +125,68 @@
     "year": null,
     "embed": "",
     "thumb": ""
+  },
+  {
+    "id": "numberblocks-meet-alphablocks",
+    "title": "Numberblocks & Alphablocks Meet",
+    "desc": "Official learning animation about numbers, letters and early problem-solving",
+    "source": "Numberblocks · Official Channel",
+    "kind": "video",
+    "video": "vcyWm2RmjV8",
+    "cats": [
+      "cartoons",
+      "learn",
+      "stories"
+    ],
+    "year": 2022,
+    "page": "https://www.youtube.com/watch?v=vcyWm2RmjV8",
+    "embed": "https://www.youtube-nocookie.com/embed/vcyWm2RmjV8?rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/vcyWm2RmjV8/hqdefault.jpg"
+  },
+  {
+    "id": "pbs-kids-official",
+    "title": "PBS KIDS · Official Channel",
+    "desc": "Educational clips and programme highlights from PBS KIDS",
+    "source": "PBS KIDS · Verified Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn",
+      "stories"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@PBSKIDS",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "numberblocks-official",
+    "title": "Numberblocks · Official Channel",
+    "desc": "Bright number adventures and early maths learning",
+    "source": "Numberblocks · Official Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@Numberblocks",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "alphablocks-official",
+    "title": "Alphablocks · Official Channel",
+    "desc": "Phonics, letters and playful early-reading animations",
+    "source": "Alphablocks · Official Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@officialalphablocks",
+    "embed": "",
+    "thumb": ""
   }
 ]

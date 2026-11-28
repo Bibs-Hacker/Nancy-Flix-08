@@ -1783,13 +1783,20 @@ nav .nav button[data-view="live"],#mainNav button[data-view="live"],#bottomNav b
 .nfcard-sheet .btns .btn{flex:1;justify-content:center}
 .nfcard-sheet .fine{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
 </style>
+
+<style id="nf-auth-google-guest-only">
+#auth .auth-tabs,#auth .auth-or,#auth #loginForm,#auth #regForm{display:none!important}
+#auth #googleBtn{display:flex!important}
+#auth #guestBtn{display:inline!important}
+</style>
+
 </head>
 <body class="noscroll">
 <script id="nf-firebase-proxy">
 /* Early proxy so any script can call FB.x() before the module below finishes loading. */
 window.__nfFBReady = new Promise(function (res) { window.__nfFBResolve = res; });
 window.FB = (function () {
-  var names = ['register','login','google','logout','resume','sendCode','verifyCode','emailLink','completeEmailLink','rest','reset','profile','token','updateAvatar'];
+  var names = ['register','login','google','logout','resume','sendCode','verifyCode','emailLink','completeEmailLink','rest','reset','profile','token','updateAvatar','updateSettings'];
   var api = { ready: function () { return window.__nfFBReady; } };
   names.forEach(function (n) {
     api[n] = function () {
@@ -1842,7 +1849,7 @@ window.FB = (function () {
   <div class="nfx-foot">
     <div class="nfx-now"><span class="nfx-dot"></span><span id="splashStage">LOADING YOUR WATCHLIST</span></div>
     <div class="nfx-meter"><i id="splashBar"></i></div>
-    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.0</span></div>
+    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.1</span></div>
   </div>
 </div>
 
@@ -1910,7 +1917,7 @@ window.FB = (function () {
       </div>
       <button type="submit" class="btn primary block" id="regSubmit" style="margin-top:8px" disabled>Create account</button>
     </form>
-    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">browse as guest ›</button></div><div class="auth-release">v8.10.0 · Firebase sign-in</div>
+    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.1 · Firebase sign-in</div>
     <div class="demo-note" id="demoNote">Your account, watchlist and settings are saved on this device and stay available offline. With cloud sign-in on, they also follow you to every device you sign in on. Movies, posters and trailers stream live from TMDB.</div>
   </div>
 </div>
@@ -3674,6 +3681,9 @@ const Auth={
   },
   _enter(user,remember=true){
     State.user=user;State.guest=false;State.settings=Object.assign(Settings.defaults(),user.settings||{});
+     // Carry the account's chosen locale across devices; on first sign-in, keep
+     // the locale selected on this device if the account has no saved value yet.
+     try{var savedLocale=LS.get('langChosen')?LS.get('lang',null):((user.settings&&user.settings.lang)||LS.get('lang',null));if(LANG_META[savedLocale]){State.settings.lang=savedLocale;LS.set('lang',savedLocale);LS.set('langChosen',1);Lang.applyDom(savedLocale);if(CONFIG.BACKEND==='firebase'&&window.FB&&FB.updateSettings){FB.updateSettings(State.settings).catch(function(){});}}}catch(langErr){}
     State.watchlist=Store.getWatchlist(user.id);State.notifications=Store.getNoti(user.id);
     if(remember)Store.setSession(user.id);else Store.setSession(user.id);
     Theme.apply(State.settings.theme);Theme.font(State.settings.font);Theme.density(State.settings.density);this._applySettings();I18N.apply();
@@ -3970,6 +3980,8 @@ const Lang={
     const saved=LS.get(this.KEY,null);
     const code=LANG_META[saved]?saved:'en';   // English is the deliberate default — never guessed from the browser
     State.settings.lang=code; LS.set(this.KEY,code);
+    // Repair the one-time marker for upgraded installs with a saved locale.
+    if (LANG_META[saved]) LS.set(this.CHOSEN,1);
     this.applyDom(code); this.paint();
   },
   applyDom(code){
@@ -4470,7 +4482,7 @@ function finishSplash(){
   document.body.classList.remove('noscroll');
   setTimeout(()=>{
     resumeSession();
-    if(!LS.get('langChosen')) setTimeout(()=>{try{Lang.open(true);}catch(e){}},320);
+    if(!LS.get('langChosen') && !LANG_META[LS.get('lang',null)]) setTimeout(()=>{try{Lang.open(true);}catch(e){}},320);
   },460);
 }
 
@@ -4498,7 +4510,7 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.10.0';
+const APP_VERSION = '8.10.1';
 const WHATS_NEW = [
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
@@ -4551,7 +4563,7 @@ const UpdateCentre = {
   check() {
     if (!State.user || !State.notifications) return;
     try{
-      const keep=State.notifications.filter(n=>!n.srcVersion||String(n.srcVersion)===String(APP_VERSION)||!n.read);
+      const keep=State.notifications.filter(n=>!n.srcVersion||String(n.srcVersion)===String(APP_VERSION));
       if(keep.length!==State.notifications.length){State.notifications=keep;if(State.user)Store.setNoti(State.user.id,State.notifications);}
     }catch(e){}
     const prev = LS.get(this.KEY, null);
@@ -4577,17 +4589,19 @@ const UpdateCentre = {
   },
   render() { try { Noti.render(); } catch (e) {} },
   async apply() {
-    if(window.NF8&&NF8.apply){ try{ return NF8.apply(NF8.target||APP_VERSION); }catch(e){} }
-    LS.set(this.KEY, APP_VERSION); LS.del(this.SNOOZE);
+    // Clear the current build's notification before reload so it cannot linger in the inbox.
+    State.notifications = (State.notifications || []).filter(n => n.srcVersion !== APP_VERSION);
+    if (State.user) { try { Store.setNoti(State.user.id, State.notifications); } catch (e) {} }
+    LS.set(this.KEY, APP_VERSION); LS.set('nf8SeenVersion', APP_VERSION); LS.del(this.SNOOZE);
+    this.render();
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
         const reg = await navigator.serviceWorker.getRegistration();
-        if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-        if (reg) await reg.update().catch(() => {});
+        if (reg) { if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); await reg.update().catch(() => {}); }
       }
     } catch (e) {}
-    try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
-    location.reload();
+    try { const ks = await caches.keys(); await Promise.all(ks.filter(k => !/firebase|auth/i.test(k)).map(k => caches.delete(k))); } catch (e) {}
+    setTimeout(() => location.reload(), 150);
   },
   later() {
     try{LS.set('nf8SnoozeUntil',Date.now()+6*3600*1000);NF8.hide&&NF8.hide(6*3600*1000);}catch(e){}
@@ -5945,7 +5959,7 @@ window.Live = Live;
     el.innerHTML = '<span class="tag">' + ic('signal') + 'Now</span><div class="vp"><div class="track" id="nfMarqueeTrack"></div></div>';
     main.parentNode.insertBefore(el, main);
     setMarquee([
-      'NANCYFLIX v8.10.0 is live',
+      'NANCYFLIX v8.10.1 is live',
       'Kenyan and East African channels inside Live TV',
       'Fixtures, results and tables open in the app',
       'Share any match with a private invite link',
@@ -6302,7 +6316,20 @@ window.Live = Live;
     };
   }
   function upcoming(data, lg) {
-    return data.matches.filter(function(m){return NFFootballState.upcoming(m);}).map(function (m) { return toEvent(m, lg); });
+    return data.matches.filter(function(m){
+      if(!m || !m.date || !m.team1 || !m.team2) return false;
+      var status=String(m.status||m.status_short||'').toUpperCase().replace(/[^A-Z]/g,'');
+      if(['FT','AET','PEN','FINISHED','ENDED','POSTPONED','PST','CANCELLED','CANCELED','CANC','ABANDONED','ABD','SUSPENDED','SUSP'].indexOf(status)>=0) return false;
+      if(m.score && m.score.ft && m.score.ft.length===2) return false;
+      if(status && ['NS','TBD','NOTSTARTED','SCHEDULED','UPCOMING'].indexOf(status)<0) return false;
+      var kick=String(m.date)+(m.time?'T'+String(m.time).slice(0,5)+':00+03:00':'T23:59:59+03:00');
+      var ts=Date.parse(kick);
+      return Number.isFinite(ts) && ts>Date.now();
+    }).sort(function(a,b){
+      var ta=Date.parse(String(a.date)+'T'+String(a.time||'23:59').slice(0,5)+':00+03:00');
+      var tb=Date.parse(String(b.date)+'T'+String(b.time||'23:59').slice(0,5)+':00+03:00');
+      return ta-tb;
+    }).map(function (m) { return toEvent(m, lg); });
   }
   function results(data, lg) {
     var t = todayISO();
@@ -6453,21 +6480,16 @@ window.Live = Live;
           paintCrests(box);
           return;
         }
-        var up = upcoming(data, lg), done = results(data, lg);
+        var up = upcoming(data, lg);
         var groups = {}, order = [];
         up.forEach(function (e) { var k = e.dateEvent || 'TBC'; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(e); });
         var html = '';
-        if (done.length) {
-          html += '<div class="nf-day">Latest results</div>' + done.map(function (e) {
-            return '<div class="nf-fx"><div class="tm">' + esc(e.strHomeTeam) + ' <em>vs</em> ' + esc(e.strAwayTeam) + '<small>' + esc(e.dateEvent) + '</small></div><div class="ko"><b>' + e.score.ft[0] + ' – ' + e.score.ft[1] + '</b>Full time</div></div>';
-          }).join('');
-        }
         html += order.map(function (k) {
           return '<div class="nf-day">' + esc(fmtDate(k)) + '</div>' + groups[k].map(function (e) {
             return '<div class="nf-fx" data-fx7="' + esc(e.idEvent) + '"><div class="tm">' + esc(e.strHomeTeam) + ' <em>vs</em> ' + esc(e.strAwayTeam) + '<small>' + esc(lg.name) + (e.intRound ? ' · Round ' + e.intRound : '') + '</small></div><div class="ko"><b>' + esc(e.strTime || 'TBC') + '</b>' + esc(e.dateEvent) + '</div><button class="sh" data-sh7="' + esc(e.idEvent) + '" aria-label="Share match">' + ic('out') + '</button></div>';
           }).join('');
         }).join('');
-        if (!up.length && !done.length) html = '<div class="nf7-empty">No fixtures published for this competition yet.</div>';
+        if (!up.length) html = '<div class="nf7-empty">No upcoming fixtures are currently published for this competition. Past results are kept out of this list.</div>';
         box.innerHTML = html;
         QA('[data-fx7]', box).forEach(function (row) {
           row.onclick = function (e) { if (e.target.closest('[data-sh7]')) return; openMatch7(evById(up, row.dataset.fx7), lg); };
@@ -6717,7 +6739,7 @@ const NF8={
     paintClock(){const c=document.getElementById('nf8Clock');if(!c)return;const s=Math.max(0,Math.ceil(this.left||this.min*60));c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');const st=document.getElementById('nf8State');if(st){const n=Object.keys(this.layers).length;st.textContent=this.running?((this.paused?'Paused':'Running')+' \u00b7 '+(this.set==='sleep'?'Sleeping':'Focusing')+(n?' \u00b7 '+n+' channel'+(n===1?'':'s'):' \u00b7 no channels yet')):'Ready when you are';}},
     ac(){if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=this.vol;this.master.connect(this.ctx.destination);}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return this.ctx;},
     applyVol(){if(this.master)this.master.gain.value=this.paused?0:this.vol;Object.keys(this.els).forEach(k=>{try{this.els[k].volume=Math.min(1,this.vol*0.95);}catch(e){}});},
-    url(id){return 'audio/amb/'+id+'.mp3';},
+    url(id){return 'audio/amb/'+id+'.mp3?v='+encodeURIComponent(APP_VERSION);},
     async buffer(c,id){if(this.buf[id])return this.buf[id];const r=await fetch(this.url(id),{cache:'force-cache'});if(!r.ok)throw new Error('audio unavailable');const a=await r.arrayBuffer();return (this.buf[id]=await c.decodeAudioData(a));},
     async chime(name){
       try{
@@ -7901,7 +7923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         }
         if(Array.isArray(p.history)&&p.history.length){ Store.setHistory(uid,p.history); }
         if(p.settings&&Object.keys(p.settings).length){ State.settings=Object.assign(Settings.defaults(),p.settings); }
-        var computed=!!(State.user.cloudVerified&&State.accessToken&&(CONFIG.ADMIN_EMAILS||[]).includes(String(State.user.email||'').toLowerCase()));if(State.user.isAdmin!==computed){State.user.isAdmin=computed;changed=true;Auth.refreshChrome();}
+        var computed=!!(State.user.cloudVerified&&State.accessToken&&((CONFIG.ADMIN_EMAILS||[]).includes(String(State.user.email||'').toLowerCase())||State.user.isAdmin));if(State.user.isAdmin!==computed){State.user.isAdmin=computed;changed=true;Auth.refreshChrome();}
       }
       var wl = await call('/rest/v1/watchlists?user_id=eq.'+encodeURIComponent(uid)+'&select=items');
       if(wl&&wl[0]&&Array.isArray(wl[0].items)){
@@ -8079,6 +8101,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var state = { cat: 'cartoons', q: '', page: 1, items: [], total: 0, hasMore: false, busy: false, error: '', tab: 'live' };
   var cache = {};
   var BUILTIN = [{"id": "tom-jerry-gokko", "title": "Tom \u0026 Jerry Gokko", "desc": "Newer-style adventures \u00b7 official WB Kids episode collection", "source": "WB Kids", "kind": "playlist", "playlist": "PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM", "cats": ["cartoons", "tom", "stories"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "tom-jerry-show", "title": "The Tom and Jerry Show", "desc": "Modern TV-series clips and compilations \u00b7 official WB Kids", "source": "WB Kids", "kind": "playlist", "playlist": "PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4", "cats": ["cartoons", "tom"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "tom-jerry-food", "title": "Tom \u0026 Jerry Gokko: Fun with Food", "desc": "Official episode compilation \u00b7 no archive films", "source": "WB Kids", "kind": "video", "video": "PIiyREym7FU", "cats": ["cartoons", "tom"], "year": null, "page": "https://www.youtube.com/watch?v=PIiyREym7FU", "embed": "https://www.youtube-nocookie.com/embed/PIiyREym7FU?rel=0\u0026playsinline=1", "thumb": "https://i.ytimg.com/vi/PIiyREym7FU/hqdefault.jpg"}, {"id": "bluey-pizza", "title": "Bluey: Pizza Girls and Friends", "desc": "Full episode compilation from the official Bluey channel", "source": "Bluey - Official Channel", "kind": "video", "video": "UtxqHTxzQbU", "cats": ["cartoons", "stories"], "year": null, "page": "https://www.youtube.com/watch?v=UtxqHTxzQbU", "embed": "https://www.youtube-nocookie.com/embed/UtxqHTxzQbU?rel=0\u0026playsinline=1", "thumb": "https://i.ytimg.com/vi/UtxqHTxzQbU/hqdefault.jpg"}, {"id": "gumball", "title": "The Amazing World of Gumball", "desc": "Official Cartoon Network UK collection \u00b7 comedy and adventures", "source": "Cartoon Network UK", "kind": "playlist", "playlist": "PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc", "cats": ["cartoons", "stories"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "bluey-channel", "title": "Bluey: Official Channel", "desc": "Browse the official channel for its latest clips, episodes and minisodes", "source": "BBC Studios / Bluey", "kind": "channel", "page": "https://www.youtube.com/channel/UCVzLLZkDuFGAE2BGdBuBNBg", "cats": ["cartoons", "stories", "learn"], "year": null, "embed": "", "thumb": ""}, {"id": "peppa-channel", "title": "Peppa Pig: New Tales and Episodes", "desc": "Browse new uploads on Peppa Pig\u2019s official channel", "source": "Peppa Pig - Official Channel", "kind": "channel", "page": "https://www.youtube.com/@PeppaPigOfficial/videos", "cats": ["cartoons", "stories", "learn"], "year": null, "embed": "", "thumb": ""}, {"id": "gumball-channel", "title": "Gumball: Latest Official Uploads", "desc": "Latest uploads from the official Gumball channel", "source": "The Amazing World of Gumball", "kind": "channel", "page": "https://www.youtube.com/@WorldOfGumballofficial/videos", "cats": ["cartoons"], "year": null, "embed": "", "thumb": ""}];
+  BUILTIN = BUILTIN.concat([{"id": "numberblocks-meet-alphablocks", "title": "Numberblocks & Alphablocks Meet", "desc": "Official learning animation about numbers, letters and early problem-solving", "source": "Numberblocks · Official Channel", "kind": "video", "video": "vcyWm2RmjV8", "cats": ["cartoons", "learn", "stories"], "year": 2022, "page": "https://www.youtube.com/watch?v=vcyWm2RmjV8", "embed": "https://www.youtube-nocookie.com/embed/vcyWm2RmjV8?rel=0&playsinline=1", "thumb": "https://i.ytimg.com/vi/vcyWm2RmjV8/hqdefault.jpg"}, {"id": "pbs-kids-official", "title": "PBS KIDS · Official Channel", "desc": "Educational clips and programme highlights from PBS KIDS", "source": "PBS KIDS · Verified Channel", "kind": "channel", "cats": ["cartoons", "learn", "stories"], "year": 2026, "page": "https://www.youtube.com/@PBSKIDS", "embed": "", "thumb": ""}, {"id": "numberblocks-official", "title": "Numberblocks · Official Channel", "desc": "Bright number adventures and early maths learning", "source": "Numberblocks · Official Channel", "kind": "channel", "cats": ["cartoons", "learn"], "year": 2026, "page": "https://www.youtube.com/@Numberblocks", "embed": "", "thumb": ""}, {"id": "alphablocks-official", "title": "Alphablocks · Official Channel", "desc": "Phonics, letters and playful early-reading animations", "source": "Alphablocks · Official Channel", "kind": "channel", "cats": ["cartoons", "learn"], "year": 2026, "page": "https://www.youtube.com/@officialalphablocks", "embed": "", "thumb": ""}]);
 
   function liveCard(c, i) {
     var initials = String(c.name).replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
@@ -8102,11 +8125,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var chips = CATS.map(function (c) { return '<button data-kidcat="' + c[0] + '" class="' + (state.cat === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('');
     body.innerHTML =
       '<div class="kids-hero"><h2>A free corner for little ones</h2>' +
-      '<p>Tom & Jerry Gokko, The Tom and Jerry Show, Bluey, Gumball and Peppa Pig, plus live kids channels. Official free uploads and collections, with familiar characters and newer series.</p>' +
+      '<p>Tom & Jerry Gokko, Bluey, Gumball, Numberblocks, Alphablocks and PBS KIDS, plus live kids channels. Official free uploads and collections from rights-holders.</p>' +
       '<div class="pills"><span>Free</span><span>Cartoons</span><span>Story time</span><span>Learning</span></div></div>' +
       '<div class="kids-sec"><h3>Live kids channels</h3><p class="sub">Official broadcaster feeds. Some channels only work in their own country; try another if one does not start.</p>' +
       '<div class="kids-grid">' + LIVE.map(liveCard).join('') + '</div></div>' +
-      '<div class="kids-sec"><h3>Cartoon library</h3><p class="sub">Official videos, collections and channels from the studios. Channel cards open YouTube; video and playlist cards can play here when embedding is allowed. Full seasons are not guaranteed.</p>' +
+      '<div class="kids-sec"><h3>Cartoon library</h3><p class="sub">Official videos, collections and verified studio channels. Videos and playlists can play here when embedding is allowed; channel cards open the rights-holder&#39;s YouTube page. Availability and full episodes vary by country.</p>' +
       '<div class="kids-search"><input type="search" id="kidsQ" placeholder="Search cartoons" aria-label="Search cartoons" value="' + esc(state.q) + '"><button class="btn sm" id="kidsGo">Search</button></div>' +
       '<div class="nf-cats">' + chips + '</div>' +
       '<div id="kidsGrid" class="kids-grid">' + gridHTML() + '</div>' +
@@ -8656,7 +8679,7 @@ async function buildUser(fu, prof) {
     const res=await fu.getIdTokenResult(true);
     State.accessToken=res.token;
     verified=!!fu.emailVerified && res.claims.email_verified===true;
-    admin=verified && ADMINS.includes(email);
+    admin=verified && (res.claims.admin === true || ADMINS.includes(email));
   } catch(e) { State.accessToken=''; }
   return {id:fu.uid,name:d.name||fu.displayName||email.split('@')[0],email,
     gender:d.gender||'unspecified',avatar:d.avatar||fu.photoURL||null,
@@ -8918,6 +8941,13 @@ async function token() {
   const fu = auth.currentUser;
   const value=fu?await getIdToken(fu):'';State.accessToken=value;return value;
 }
+async function updateSettings(settings) {
+  const fu = auth.currentUser;
+  if (!fu) throw new Error('Sign in first.');
+  const clean = settings && typeof settings === 'object' ? Object.assign({}, settings) : {};
+  await setDoc(doc(db, 'users', fu.uid), { settings: clean }, { merge: true });
+  return true;
+}
 async function updateAvatar(dataUrl) {
   const fu = auth.currentUser;
   if (!fu) throw new Error('Sign in first.');
@@ -8931,7 +8961,7 @@ async function updateAvatar(dataUrl) {
 
 async function refreshRole(){const fu=auth.currentUser;if(!fu)throw new Error('Sign in with Firebase first.');const u=await ensureProfile(fu);enter(u);return u;}
 async function resendVerification(){const fu=auth.currentUser;if(!fu)throw new Error('Sign in first.');await sendEmailVerification(fu);return true;}
-const impl = { refreshRole,resendVerification,register, login, google, logout, resume, reset, emailLink, completeEmailLink, sendCode, verifyCode, profile, token, rest, updateAvatar };
+const impl = { refreshRole,resendVerification,register, login, google, logout, resume, reset, emailLink, completeEmailLink, sendCode, verifyCode, profile, token, rest, updateAvatar, updateSettings };
 window.__nfFBImpl = impl;
 window.__nfFBResolve(impl);
 
