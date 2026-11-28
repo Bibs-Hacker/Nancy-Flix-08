@@ -1876,11 +1876,11 @@ window.FB = (function () {
       <button type="submit" class="btn primary block" style="margin-top:10px">Sign in</button>
       <div class="auth-alt"><button type="button" id="forgotBtn">Forgot password?</button></div>
       <div class="otp-box">
-        <div class="auth-or">or sign in with a one-time code</div>
-        <div class="otp-row"><input type="email" id="otpEmail" inputmode="email" autocomplete="email" placeholder="Your email"><button type="button" id="otpSend">Email me a code</button></div>
-        <div class="otp-row" id="otpRow" hidden><input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"><button type="button" id="otpVerify">Sign in</button></div>
-        <button type="button" class="btn block" id="otpLink" style="margin-top:8px">Email me a sign-in link instead</button>
-        <p class="otp-hint" id="otpHint">Prefer no password? We email a 6-digit code, or a link that signs you in. Codes expire in 10 minutes.</p>
+        <div class="auth-or">or sign in with an email link</div>
+        <div class="otp-row"><input type="email" id="otpEmail" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Email for sign-in link"></div>
+        
+        <button type="button" class="btn block" id="otpLink" style="margin-top:8px">Email me a sign-in link</button>
+        <p class="otp-hint" id="otpHint">Prefer no password? Send a secure sign-in link to your email and open it on this device.</p>
       </div>
     </form>
     <!-- register -->
@@ -5964,9 +5964,16 @@ window.Live = Live;
   }
   function setMarquee(list) {
     var box = Q('#nfMarqueeTrack'); if (!box) return;
-    var one = list.map(function (s) { return '<span>' + ic('spark') + esc(s) + '</span>'; }).join('');
-    box.innerHTML = one + one;
-    deEmoji(box);
+    var clean=list.map(function(v){return String(v);}),signature=JSON.stringify(clean);
+    if(box.dataset.nfTickerSignature===signature)return;
+    if(box.children.length&&box.firstChild.classList.contains('nf-ticker-group')){box._nfPending=clean;return;}
+    function fill(items){
+      box.replaceChildren();var group=document.createElement('div');group.className='nf-ticker-group';
+      items.forEach(function(text){var item=document.createElement('span');item.innerHTML=ic('spark');item.appendChild(document.createTextNode(text));group.appendChild(item);});
+      box.appendChild(group);deEmoji(group);var copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');box.appendChild(copy);box.dataset.nfTickerSignature=JSON.stringify(items);
+    }
+    fill(clean);
+    box.addEventListener('animationiteration',function(){if(box._nfPending){var items=box._nfPending;box._nfPending=null;fill(items);}});
   }
   if (MQ) {
     MQ.set = setMarquee;
@@ -5974,7 +5981,8 @@ window.Live = Live;
       if (!text) return;
       text = String(text).replace(EMO, '').replace(/\s+/g, ' ').trim();
       if (!text) return;
-      this.items = [text].concat(this.items || []).slice(0, 7);
+      if((this.items||[]).indexOf(text)>=0)return;
+      this.items = (this.items || []).concat([text]).slice(-10);
       setMarquee(this.items);
     };
   }
@@ -7125,7 +7133,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 
   function listHTML() {
-    if (ST.busy && !ST.rows.length) return skeleton();
+    if (ST.busy && !ST.rows.length) return '<div class="nf-sports-loading" role="status" aria-live="polite"><i class="nf-sports-spinner" aria-hidden="true"></i><span>Loading football scores…</span></div>'+skeleton();
     if (ST.err && !ST.rows.length) {
       return '<div class="fb-empty">' + ic('info', 'icon lg') + '<h4>Could not load the live feed</h4><p>' + esc(ST.err) + '</p><div class="fb-setup-f"><button class="btn sm ghost" data-fbr="1" type="button">Try again</button><button class="btn sm ghost" data-fboffline="1" type="button">Show offline fixtures</button></div></div>';
     }
@@ -9281,7 +9289,10 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 /* v8.6.1 alternative schedule and isolated external player. */
 (function(){
  'use strict';
- var rows=null,loaded=0,inflight=null,limit=16,term='',scope='all',player=null;
+ var rows=null,loaded=0,inflight=null,limit=16,term='',scope='all',league='all',player=null;
+ var competitions=[['all','All leagues',[]],['epl','EPL',['premier league','epl','english premier','premiership']],['laliga','La Liga',['la liga','laliga','primera division','liga ea sports']],['bundesliga','Bundesliga',['bundesliga']],['seriea','Serie A',['serie a','seriea']],['ligue1','Ligue 1',['ligue 1','ligue1']],['ucl','Champions League',['champions league','ucl']],['other','Other',[]]];
+ function competition(f){var name=String(f.tournament||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();for(var i=1;i<competitions.length-1;i++){if(competitions[i][2].some(function(alias){return name.includes(alias);}))return competitions[i][0];}return 'other';}
+ function arranged(fs,tab,now){return fs.slice().sort(function(a,b){var x=NFFootballState.epoch(a),y=NFFootballState.epoch(b);if(!Number.isFinite(x))return Number.isFinite(y)?1:0;if(!Number.isFinite(y))return -1;if(tab==='next'||tab==='live')return x-y;if(tab==='finished')return y-x;var gx=NFFootballState.state(a)==='live'?0:x>now?1:2,gy=NFFootballState.state(b)==='live'?0:y>now?1:2;if(gx!==gy)return gx-gy;return gx===2?y-x:x-y;});}
  function node(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
  function button(text,fn,cls){var e=node('button',cls||'btn sm',text);e.type='button';e.onclick=fn;return e;}
  function safePath(path){return typeof path==='string'&&/^\/api\/football-alt\?play=[a-f0-9]{24}&channel=\d+(?:&open=1)?$/.test(path);}
@@ -9294,7 +9305,7 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
   var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},18000);
   inflight=fetch('/api/football-alt',{headers:{Accept:'application/json'},signal:ctl.signal}).then(function(r){if(!r.ok)throw Error('schedule');return r.json();}).then(function(j){if(!j||!j.success||!Array.isArray(j.fixtures))throw Error('schedule');rows=j.fixtures;if(window.NFSmart)NFSmart.rememberFootball(rows);loaded=Date.now();return rows;}).finally(function(){clearTimeout(tm);inflight=null;});return inflight;
  }
- function labelTime(f){return NFFootballState.format(f);}
+ function labelTime(f){return NFFootballState.format(f,{year:'numeric'});}
  function matching(f,r){
   var split=String(f.match||'').split(/\s+(?:vs\.?|v\.?)\s+/i);if(split.length!==2)return false;
   function clean(s){return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
@@ -9304,18 +9315,22 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
   if(!body||!window.Live||Live.tab!=='footy')return;
   var previous=body.querySelector('#nfAltFootball');if(previous)previous.remove();
   var sec=node('section','nf-alt');sec.id='nfAltFootball';body.appendChild(sec);
-  var head=node('div','nf-alt-head');head.appendChild(node('div','',null));head.firstChild.appendChild(node('h3','','Watch matches'));head.firstChild.appendChild(node('p','','Alternative schedule • independent of the live-score quota'));head.appendChild(button('Refresh',function(){if(Date.now()-loaded<60000){Toast.show('Schedule is current','Please wait a minute before refreshing again.','info');return;}rows=null;mount(body);}));sec.appendChild(head);
+  var head=node('div','nf-alt-head');head.appendChild(node('div','',null));head.firstChild.appendChild(node('h3','','Watch matches'));head.firstChild.appendChild(node('p','','Alternative schedule • independent of the live-score quota'));head.appendChild(button('Refresh',function(){rows=null;mount(body);}));sec.appendChild(head);
   var controls=node('div','nf-alt-controls'),input=node('input');input.type='search';input.placeholder='Find a team or competition';input.setAttribute('aria-label','Search match streams');input.value=term;controls.appendChild(input);
   var select=node('select');select.setAttribute('aria-label','Match schedule filter');[['all','All fixtures'],['live','Live'],['next','Upcoming'],['finished','Finished'],['today','Today']].forEach(function(v){var opt=node('option','',v[1]);opt.value=v[0];select.appendChild(opt);});select.value=scope;controls.appendChild(select);sec.appendChild(controls);
-  var list=node('div','nf-alt-list'),message=node('p','nf-alt-state','Loading match schedule…');list.appendChild(message);sec.appendChild(list);
+  var leaguebar=node('div','nf-alt-leagues');leaguebar.setAttribute('role','group');leaguebar.setAttribute('aria-label','Filter matches by league');sec.appendChild(leaguebar);
+  var summary=node('p','nf-alt-summary');summary.setAttribute('aria-live','polite');sec.appendChild(summary);
+  var pending=true;function leagueButtons(){leaguebar.replaceChildren();competitions.forEach(function(c){var count=(rows||[]).filter(function(f){return(c[0]==='all'||competition(f)===c[0])&&NFFootballState.accept(f,scope,Date.now())&&(!term.trim()||String(f.match+' '+f.tournament).toLowerCase().includes(term.trim().toLowerCase()));}).length;var b=button(c[1]+(pending?'':' · '+count),function(){league=c[0];limit=16;paint();},'btn sm'+(league===c[0]?' on':''));b.dataset.nfLeague=c[0];b.setAttribute('aria-pressed',String(league===c[0]));leaguebar.appendChild(b);});}
+  var list=node('div','nf-alt-list');sec.appendChild(list);function loading(){list.replaceChildren();var message=node('div','nf-sports-loading');message.setAttribute('role','status');message.append(node('i','nf-sports-spinner'),node('span','','Loading match schedule…'));message.firstChild.setAttribute('aria-hidden','true');list.appendChild(message);}loading();leagueButtons();
   var note=node('p','nf-note','Stream availability is reported by the feed, not proof of working video. Use only streams you are authorized to watch. A broadcaster may block playback or require an account.');sec.appendChild(note);
   var searchTimer;input.oninput=function(){term=input.value;limit=16;paint();clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(window.NFSmart&&term.trim().length>=2)NFSmart.searchFootball(term,rows||[]);},1200);};select.onchange=function(){scope=select.value;limit=16;paint();};
   function paint(){
-   if(!document.body.contains(sec))return;list.replaceChildren();var today=new Date().toDateString(),now=Date.now(),q=term.trim().toLowerCase();
-   var filtered=(rows||[]).filter(function(f){return(!q||String(f.match+' '+f.tournament).toLowerCase().includes(q))&&NFFootballState.accept(f,scope,now);});
-   if(!filtered.length){list.appendChild(node('p','nf-alt-state','No matching fixtures. Try All fixtures or another team.'));return;}
+   if(!document.body.contains(sec))return;leagueButtons();if(pending){loading();return;}list.replaceChildren();var now=Date.now(),q=term.trim().toLowerCase();
+   var filtered=arranged((rows||[]).filter(function(f){return(!q||String(f.match+' '+f.tournament).toLowerCase().includes(q))&&(league==='all'||competition(f)===league)&&NFFootballState.accept(f,scope,now);}),scope,now);
+   summary.textContent=filtered.length+' match'+(filtered.length===1?'':'es')+' · '+(scope==='finished'?'Newest played first':scope==='next'?'Next kick-off first':'Live now, then upcoming; played matches newest first');
+   if(!filtered.length){list.appendChild(node('p','nf-alt-state','No matches in this league/filter. Try All leagues, All fixtures, or another team.'));return;}
    filtered.slice(0,limit).forEach(function(f){
-    var row=node('article','nf-alt-match'),meta=node('div','nf-alt-meta');meta.appendChild(node('span','nf-alt-comp',f.tournament||'Football'));meta.appendChild(node('span','nf-alt-time',labelTime(f)));row.appendChild(meta);row.appendChild(node('h4','',f.match));
+    var row=node('article','nf-alt-match'),meta=node('div','nf-alt-meta');meta.appendChild(node('span','nf-alt-comp',f.tournament||'Football'));meta.appendChild(node('span','nf-alt-time',labelTime(f)));row.appendChild(meta);row.dataset.nfKickoff=String(NFFootballState.epoch(f));row.dataset.nfCompetition=competition(f);row.appendChild(node('h4','',f.match));var matchState=NFFootballState.state(f),date=NFFootballState.epoch(f);row.appendChild(node('p','nf-alt-status',matchState==='finished'?'Finished':matchState==='live'?'Live now':matchState==='upcoming'&&date>now?'Upcoming':matchState==='postponed'?'Postponed':matchState==='cancelled'?'Cancelled':matchState==='suspended'?'Suspended':date<=now?'Past fixture · result unconfirmed':'Status unconfirmed'));
     var acts=node('div','nf-alt-actions'),channels=Array.isArray(f.channels)?f.channels.filter(function(c){return safePath(c.playerPath);}):[];
     acts.appendChild(node('span','nf-alt-availability',channels.length?channels.length+' stream option'+(channels.length===1?'':'s'):'No stream listed'));
     var b=button(channels.length?'Watch':'Unavailable',function(){open(f);},'btn sm primary');b.disabled=!channels.length;acts.appendChild(b);row.appendChild(acts);list.appendChild(row);
@@ -9323,7 +9338,7 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
    if(filtered.length>limit)list.appendChild(button('Show more matches',function(){limit+=16;paint();},'btn sm nf-alt-more'));
   }
   var expiryTimer=setInterval(function(){if(!document.body.contains(sec)){clearInterval(expiryTimer);return;}if(document.visibilityState==='visible'&&scope==='next')paint();},30000);
-  fetchRows(false).then(function(fs){paint();if(!fs.some(function(f){return (f.channels||[]).some(usable);})&&window.NFSRC)NFSRC.browse(body);}).catch(function(){if(!document.body.contains(sec))return;if(window.NFSRC)NFSRC.browse(body);list.replaceChildren(node('p','nf-alt-state','The alternative schedule could not load. Your saved fixtures are unchanged.'),button('Try again',function(){mount(body);}));});
+  fetchRows(false).then(function(fs){pending=false;paint();if(!fs.some(function(f){return (f.channels||[]).some(usable);})&&window.NFSRC)NFSRC.browse(body);}).catch(function(){pending=false;leagueButtons();if(!document.body.contains(sec))return;if(window.NFSRC)NFSRC.browse(body);list.replaceChildren(node('p','nf-alt-state','The alternative schedule could not load. Your saved fixtures are unchanged.'),button('Try again',function(){mount(body);}));});
  }
  function close(){if(!player)return;var fr=player.querySelector('iframe');if(fr){fr.src='about:blank';fr.remove();}player.remove();player=null;if(!document.querySelector('.overlay.show'))document.body.classList.remove('noscroll');document.removeEventListener('keydown',escape);}
  function escape(e){if(e.key==='Escape')close();}
@@ -9388,6 +9403,10 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 @media(prefers-reduced-motion:reduce){.toast,.toast.nf8-banner{animation:none}.nf-livebanner .lb-pulse{animation:none}}
 
 
+.nf-alt-leagues{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.nf-alt-leagues .on{background:var(--accent);border-color:var(--accent);color:#fff}.nf-alt-summary{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.5}.nf-alt-status{font-size:10px;color:var(--muted);margin:-5px 0 12px}
+.nf-sports-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:100px;padding:20px;color:var(--muted);font-size:12px;grid-column:1/-1}.nf-sports-spinner{display:inline-block;flex:0 0 24px;width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:nfSportsSpin .8s linear infinite}@keyframes nfSportsSpin{to{transform:rotate(360deg)}}
+#nfMarquee .track{flex:0 0 auto;gap:0;animation:nfScroll7 64s linear infinite}#nfMarquee .nf-ticker-group{display:flex;align-items:center;flex:none;width:max-content;min-width:calc(100vw - 100px);box-sizing:border-box;padding:0 24px;gap:0}
+@media(prefers-reduced-motion:reduce){.nf-sports-spinner{animation:none}#nfMarquee .track{animation:none}#nfMarquee .vp{overflow-x:auto}#nfMarquee .nf-ticker-group[aria-hidden=true]{display:none}}
 /* Desktop navigation remains contained when all sections are visible. */
 @media(min-width:821px){
  .topbar{flex-wrap:wrap}

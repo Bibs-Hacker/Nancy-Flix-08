@@ -1,12 +1,21 @@
-# NANCYFLIX sports/auth repair — verification
+# NANCYFLIX — Sports navigation polish
 
-Based on the uploaded app, version 8.10.1.
+Version: 8.10.1. Deployment revision: sports-navigation-2.
 
 ## Passed
 
-- Deterministic production build; one deployable API function with 13 mappings.
-- 38 inline JavaScript blocks passed syntax checks.
-- 41 discovery/status mocked checks; football, SportSRC and router test suites passed.
+- Production build: one deployable API function, 13 original route mappings retained.
+- 38 inline script blocks passed JavaScript syntax checks.
+- Router, football and SportSRC mocked unit suites passed.
+- 41 discovery/status mocked checks passed.
+- league filters and counts.
+- league + search + status combined.
+- newest played first with pagination.
+- upcoming nearest first.
+- primary and alternative sports spinners.
+- equal-width seamless ticker loop.
+- headline updates do not reset ticker mid-loop.
+- code controls removed; remaining login methods retained.
 - visible email/password login + register tabs.
 - password visibility.
 - auth submit failure and success routing (mocked).
@@ -30,8 +39,10 @@ Based on the uploaded app, version 8.10.1.
 - trending/recommendation sections.
 - mobile popup containment.
 
-Controlled auth tests verify existing form submission to the Firebase interface, invalid-credential display, success routing and reset routing; they do not authenticate a real Firebase account. Fixtures and embedded players used controlled responses. Desktop/mobile renders were reviewed for clipping, overlap and readability.
+## Scope and limitations
 
-## Not verified live
+The fixture tests used 34 controlled mixed-status fixtures, including 27 historical fixtures across three leagues. Sorting, filtering, combined search, match counts and pagination were tested in a real browser. Dates include the year and use East Africa Time. Provider statuses are preserved; a past fixture without confirmed results is not advertised as finished.
 
-Actual Firebase authentication, reset/OTP delivery, server credentials, deployed Vercel routing, external provider availability and video playback. Provider errors or quota limits cannot be eliminated by a UI repair.
+Ticker tests verified equal-width repeated groups, half-width loop travel and deferred headline updates. Desktop/mobile rendered previews were inspected. Reduced-motion mode intentionally disables the spinner animation and scrolling animation.
+
+Authentication interface routing was mocked, not real Firebase sign-in. Live provider freshness, credentials, OTP/email-link delivery, actual video playback and production Vercel behavior were NOT tested. The new UI cannot create recent fixtures absent from the external feed. Existing plans, verified-admin gates, providers and player routes were retained.

@@ -2,6 +2,10 @@
   "version": "8.10.1",
   "build": "2026-11-28",
   "notes": [
+    "Newest played fixtures first; upcoming fixtures stay nearest kick-off first",
+    "League filter buttons, match counts and sports loading spinners",
+    "Removed email code sign-in; password, Google, email link and guest remain",
+    "Seamless duplicated headline groups without mid-loop hero resets",
     "Restored email/password login and registration alongside Google and guest browsing",
     "Football view remains visible during pending requests; Refresh bypasses cached scores",
     "Bounded football requests with retry and fixture-feed error states",
@@ -10,5 +14,5 @@
     "Upcoming fixtures filtered by actual kickoff time and completed-match status",
     "Admin-only settings remain hidden from regular members"
   ],
-  "deploymentRevision": "sports-auth-repair-1"
+  "deploymentRevision": "sports-navigation-2"
 }

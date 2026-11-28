@@ -1,0 +1,28 @@
+NANCYFLIX — SPORTS NAVIGATION POLISH
+Version 8.10.1 · revision sports-navigation-2
+
+WHAT CHANGED
+- Watch matches now has All leagues, EPL, La Liga, Bundesliga, Serie A, Ligue 1, Champions League and Other buttons, with match counts.
+- League, team search and status filters work together. Selection survives re-rendering during the current session.
+- Finished: newest played matches first, including Show more pagination.
+- Upcoming: nearest future kickoff first.
+- All fixtures / Today: live matches first, then upcoming; historical fixtures newest first. Past games no longer start with the oldest entries.
+- Dates include the year and East Africa Time. Results are not guessed when the provider supplies no confirmed status.
+- Visible loading spinners in scores and Watch matches. Existing retry/timeout handling retained.
+- Removed email-code/send-code controls. Kept email/password, registration, Google, email sign-in link, password reset and guest browsing.
+- Headlines use two identical, non-shrinking groups for a seamless continuous loop. Hero headline updates wait for a natural loop boundary rather than resetting mid-scroll. Reduced-motion users intentionally get static headlines.
+- Refreshed the app-shell cache revision. No paid service or new provider was added.
+
+UPLOAD — YOUR EXISTING VERCEL PROJECT
+1. Back up your current repository, then extract this ZIP.
+2. Upload its CONTENTS to the repository root. index.html, package.json, api/ and lib/ must be at the top level, not nested inside another folder.
+3. IMPORTANT: api/ must contain ONLY index.js. Delete leftover old api/*.js helpers or api subfolders from GitHub before committing. Uploading files does not delete old files.
+4. Keep all existing Vercel environment variables. Keep lib/handlers private, outside public/.
+5. Commit and wait for Vercel Ready / Production. Build: npm run build. Output: public. Node: 24.x. Same single-function deployment setup.
+6. Close and reopen the installed app, or hard-refresh your browser.
+7. Open Live > Football > Watch matches. Select Finished and a league, search a team, then press Refresh. Test your normal sign-in too.
+
+IMPORTANT
+League buttons use the competition names supplied by the feed. An empty league/filter shows no matches; it does not invent results. This repair arranges the available fixtures correctly but cannot make the external provider publish missing recent games. Live Firebase sign-in, provider availability and video playback still need checking on your deployed site.
+
+See TESTING_REPORT.md for verification scope. Older documents in this project are historical references; this guide describes the current update.

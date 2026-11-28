@@ -1,58 +1,28 @@
-NANCYFLIX 8.10.1 — VERCEL REPAIR 4
+NANCYFLIX — SPORTS NAVIGATION POLISH
+Version 8.10.1 · revision sports-navigation-2
 
-WHY THE LAST DEPLOYMENT FAILED
-Your build log showed:
-ENOENT: no such file or directory, open '/vercel/path0/api/lib/security.js'
+WHAT CHANGED
+- Watch matches now has All leagues, EPL, La Liga, Bundesliga, Serie A, Ligue 1, Champions League and Other buttons, with match counts.
+- League, team search and status filters work together. Selection survives re-rendering during the current session.
+- Finished: newest played matches first, including Show more pagination.
+- Upcoming: nearest future kickoff first.
+- All fixtures / Today: live matches first, then upcoming; historical fixtures newest first. Past games no longer start with the oldest entries.
+- Dates include the year and East Africa Time. Results are not guessed when the provider supplies no confirmed status.
+- Visible loading spinners in scores and Watch matches. Existing retry/timeout handling retained.
+- Removed email-code/send-code controls. Kept email/password, registration, Google, email sign-in link, password reset and guest browsing.
+- Headlines use two identical, non-shrinking groups for a seamless continuous loop. Hero headline updates wait for a natural loop boundary rather than resetting mid-scroll. Reduced-motion users intentionally get static headlines.
+- Refreshed the app-shell cache revision. No paid service or new provider was added.
 
-The previous repair ZIP removed old API files during npm run build. Vercel discovers
-API routes from the Git repository BEFORE that build command runs. Because GitHub
-uploads merge folders and do not delete files that are absent from a ZIP, old API
-files remained in your repository and Vercel still tried to process them.
-
-THE REQUIRED GITHUB CLEANUP (DO THIS FIRST)
-1. Open https://github.com/Bibs-Hacker/Nancy-Flix-08
-2. Open the api folder.
-3. Delete every old file/folder inside api EXCEPT index.js.
-   In particular, delete api/lib/ and old route files such as:
-   auth-code.js, discovery.js, entitlement.js, football.js, football-alt.js,
-   kids.js, live.js, livecheck.js, share.js, sportsrc.js, stripe-verify.js,
-   tmdb.js and welcome.js.
-4. If api/lib/security.js is already absent, that is fine. Do NOT recreate it.
-5. Commit the deletions to the main branch.
-6. Confirm the GitHub api/ folder contains ONLY index.js.
-
-UPLOAD THIS REPAIR ZIP
-7. Extract this ZIP and upload/replace its contents at the repository ROOT.
-   Do not create an extra enclosing folder.
-8. Make sure scripts/build.js, api/index.js, lib/security.js, all 13 files in
-   lib/handlers/, package.json, package-lock.json and vercel.json are present.
-9. Commit all changes to main.
-
-VERCEL SETTINGS
-- Framework Preset: Other
-- Root Directory: repository root
-- Node.js: 24.x
-- Build Command: npm run build
-- Output Directory: public
-- Install Command: leave default
-- Keep all existing Vercel environment variables. Do not upload .env or secrets.
-
-DEPLOY
-10. In Vercel, open Deployments and deploy the NEW commit on main.
-    Do not redeploy the old failed commit.
-11. The build must NOT print "Removed ... obsolete API entries".
-    It should print "Server functions: 1" and finish successfully.
-12. After deployment, open /version.json. It should show:
-    version: 8.10.1
-    deploymentRevision: deployfix-4
+UPLOAD — YOUR EXISTING VERCEL PROJECT
+1. Back up your current repository, then extract this ZIP.
+2. Upload its CONTENTS to the repository root. index.html, package.json, api/ and lib/ must be at the top level, not nested inside another folder.
+3. IMPORTANT: api/ must contain ONLY index.js. Delete leftover old api/*.js helpers or api subfolders from GitHub before committing. Uploading files does not delete old files.
+4. Keep all existing Vercel environment variables. Keep lib/handlers private, outside public/.
+5. Commit and wait for Vercel Ready / Production. Build: npm run build. Output: public. Node: 24.x. Same single-function deployment setup.
+6. Close and reopen the installed app, or hard-refresh your browser.
+7. Open Live > Football > Watch matches. Select Finished and a league, search a team, then press Refresh. Test your normal sign-in too.
 
 IMPORTANT
-The updated build script now stops with a clear message if old files remain in api/.
-It does not try to delete them during the build because that is too late for Vercel's
-function discovery stage.
+League buttons use the competition names supplied by the feed. An empty league/filter shows no matches; it does not invent results. This repair arranges the available fixtures correctly but cannot make the external provider publish missing recent games. Live Firebase sign-in, provider availability and video playback still need checking on your deployed site.
 
-This repair preserves app version 8.10.1, frontend files, private handler modules,
-API URLs and server-side environment-variable design. It does not change or erase
-your Supabase/Firebase data or Vercel environment variables.
-A successful build does not by itself verify Google sign-in, live football providers,
-Stripe, email delivery or playback; those require post-deployment tests.
+See TESTING_REPORT.md for verification scope. Older documents in this project are historical references; this guide describes the current update.
