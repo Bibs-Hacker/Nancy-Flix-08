@@ -1784,11 +1784,7 @@ nav .nav button[data-view="live"],#mainNav button[data-view="live"],#bottomNav b
 .nfcard-sheet .fine{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
 </style>
 
-<style id="nf-auth-google-guest-only">
-#auth .auth-tabs,#auth .auth-or,#auth #loginForm,#auth #regForm{display:none!important}
-#auth #googleBtn{display:flex!important}
-#auth #guestBtn{display:inline!important}
-</style>
+<!-- Email/password, Google and guest choices use the original auth styles. -->
 
 </head>
 <body class="noscroll">
@@ -3937,7 +3933,7 @@ function setTab(t){document.getElementById('tabLogin').classList.toggle('active'
 document.getElementById('tabLogin').onclick=()=>setTab('login');
 document.getElementById('tabReg').onclick=()=>setTab('reg');
 function authMsg(text,type='err'){const m=document.getElementById('authMsg');if(!text){m.className='form-msg';m.textContent='';return;}m.className='form-msg show '+type;m.textContent=text;}
-document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();authMsg('');try{await Auth.login({email:liEmail.value,password:liPass.value,remember:liRemember.checked});}catch(err){authMsg(err.message);}});
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('[type=submit]');if(btn.disabled)return;const label=btn.textContent;btn.disabled=true;btn.textContent='Signing in…';authMsg('');try{await Auth.login({email:document.getElementById('liEmail').value.trim(),password:document.getElementById('liPass').value,remember:document.getElementById('liRemember').checked});}catch(err){authMsg(err.message||'Sign-in failed. Please try again.');}finally{btn.disabled=false;btn.textContent=label;}});
 document.getElementById('regForm').addEventListener('submit',async e=>{e.preventDefault();authMsg('');const name=rgName.value.trim(),email=rgEmail.value.trim(),pass=rgPass.value;if(!name){authMsg('Please enter your full name.');return;}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){authMsg('Please enter a valid email.');return;}if(pass.length<8){authMsg('Password must be at least 8 characters.');return;}try{await Auth.register({name,email,password:pass,gender:rgGender.value,avatar:regAvatar});authMsg('Account created! Welcome to NANCYFLIX.','ok');}catch(err){authMsg(err.message);}});
 document.getElementById('forgotBtn').onclick=()=>{if(HAS_BACKEND)Toast.show('Password reset','A reset link will be emailed via your auth provider.','info');else authMsg('Password recovery needs a configured backend. If you’re signed in, you can change your password from your Profile.','info');};
 
@@ -7013,11 +7009,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function dmy(d){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',weekday:'short',day:'numeric',month:'short'}).format(d);}
 
   /* ---------- transport ---------- */
+  function footballFetch(url) {
+    var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},12000);
+    return fetch(url,{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal}).then(function(r){return r.text().then(function(text){return {ok:r.ok,status:r.status,text:function(){return Promise.resolve(text);},json:function(){return Promise.resolve(JSON.parse(text));}};});}).catch(function(e){if(e.name==='AbortError')throw new Error('The football provider timed out. Press Refresh to try again.');throw e;}).finally(function(){clearTimeout(timer);});
+  }
+
   function api(params) {
     if(ST.quotaUntil>Date.now()){var err=new Error('Live-score quota exhausted');err.code='quota';return Promise.reject(err);}
     var qs = Object.keys(params).filter(function (k) { return params[k] !== '' && params[k] != null; })
       .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
-    return fetch('api/football?' + qs, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (r) {
+    return footballFetch('api/football?' + qs).then(function (r) {
       return r.text().then(function (t) {
         var j = null; try { j = JSON.parse(t); } catch (e) {}
         if (r.status === 503 || r.status === 404 || r.status === 405) { var e1 = new Error('not configured'); e1.code = 'nocfg'; throw e1; }
@@ -7147,7 +7148,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       : '<span class="fb-pill"><i></i>' + (ST.remaining != null ? 'Score requests · ' + ST.remaining + ' left' : 'Live feed') + '</span>';
     return '<div class="fb-bar"><div class="fb-tabs">' + TABS.map(function (t) {
       return '<button data-fbt="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '" type="button">' + t[1] + '</button>';
-    }).join('') + '</div>' + pill + '</div>' +
+    }).join('') + '</div>' + pill + '<button class="btn sm ghost" data-fbrefresh="1" type="button">Refresh</button></div>' +
     (ST.configured === false ? '' : '<div class="fb-lgs">' + chipsHTML() + '</div>');
   }
 
@@ -7172,8 +7173,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       b.onclick = function (e) { if (e.target && e.target.closest && e.target.closest('[data-fbw],[data-fbcard],[data-fbquick]')) return; openDetail(Number(b.dataset.fbi)); };
       b.onkeydown = function (e) { if(e.target!==b)return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(Number(b.dataset.fbi)); } };
     });
-    QA('[data-fbr]', body).forEach(function (b) { b.onclick = function () { load(true); }; });
-    QA('[data-fbretry]', body).forEach(function (b) { b.onclick = function () { ST.configured = null; paint(); load(true); }; });
+    QA('[data-fbr],[data-fbrefresh]', body).forEach(function (b) { b.onclick = refresh; });
+    QA('[data-fbretry]', body).forEach(function (b) { b.onclick = refresh; });
     QA('[data-fboffline]', body).forEach(function (b) { b.onclick = function () { if (F.offline) F.offline(); }; });
     QA('[data-fbquick]', body).forEach(function(b){b.onclick=function(e){e.stopPropagation();NF6.rowCard(ST.rows[+b.dataset.fbquick],true);};});
     QA('[data-fbcard]', body).forEach(function (b) {
@@ -7194,7 +7195,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function altRows() {
     var now = Date.now();
-    return fetch('api/football-alt', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+    return footballFetch('api/football-alt')
       .then(function (r) { if (!r.ok) throw new Error('alt'); return r.json(); })
       .then(function (j) {
         var rows = (j.fixtures || []).map(function (f) {
@@ -7218,7 +7219,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 
   function useAlt(key, reason, keep) {
-    var fallbackId=ST.requestId;altRows().then(function (rows) {
+    ST.busy=true;paint();var fallbackId=ST.requestId;altRows().then(function (rows) {
       if(fallbackId!==ST.requestId)return;
       ST.busy = false;
       ST.fallback = true;
@@ -7227,17 +7228,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       ST.err = '';
       if (rows.length) { ST.data['alt|' + key] = rows; }
       paint();
-    }).catch(function () {
+    }).catch(function (e) {
       if(fallbackId!==ST.requestId)return;
       ST.busy = false;
+      ST.err='The free fixture feed is unavailable. '+((e&&e.message)||'Press Refresh to try again.');
       ST.rows = keep || [];
       paint();
     });
   }
 
+  function refresh() {
+    ST.busy=false;ST.configured=null;ST.err='';load(true);
+  }
+
   function load(force) {
     var key = ST.tab + '|' + ST.lg;
-    if (ST.busy) return;var requestId=ST.requestId=(ST.requestId||0)+1;
+    if (ST.busy) { paint(); return; }var requestId=ST.requestId=(ST.requestId||0)+1;
     if (ST.quotaUntil > Date.now()) {
       ST.err = '';
       if (!ST.data[key] || !ST.data[key].length) { useAlt(key, 'quota', ST.data[key]); return; }
@@ -7247,7 +7253,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       paint();
       return;
     }
-    if (ST.data[key] && Date.now() - (ST.at[key] || 0) < 120000) { ST.rows = ST.data[key]; paint(); return; }
+    if (!force && ST.data[key] && Date.now() - (ST.at[key] || 0) < 120000) { ST.rows = ST.data[key]; paint(); return; }
     if (!force && ST.data[key]) { ST.rows = ST.data[key]; paint(); return; }
     ST.busy = true; ST.err = ''; ST.fallback = false;
     paint();
@@ -7509,8 +7515,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var F = {
     render: function () {
       if (ST.configured === false) { paint(); return; }
-      var key = ST.tab + '|' + ST.lg;var requestId=ST.requestId=(ST.requestId||0)+1;
-      if(ST.data[key]&&Date.now()-(ST.at[key]||0)<120000){ST.rows=ST.data[key];paint();}else{load(true);}
+      var key = ST.tab + '|' + ST.lg;
+      if(ST.busy){paint();return;}
+      if(ST.data[key]&&Date.now()-(ST.at[key]||0)<120000){ST.rows=ST.data[key];paint();}else{load(false);}
     },
     open: openDetail,
     offline: null

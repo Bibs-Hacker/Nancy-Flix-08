@@ -2,11 +2,13 @@
   "version": "8.10.1",
   "build": "2026-11-28",
   "notes": [
-    "Google sign-in and guest browsing only on the login screen",
+    "Restored email/password login and registration alongside Google and guest browsing",
+    "Football view remains visible during pending requests; Refresh bypasses cached scores",
+    "Bounded football requests with retry and fixture-feed error states",
     "Persistent language choice and corrected update notification lifecycle",
     "Verified admin role recognition from Firebase custom claims and configured allowlist",
     "Upcoming fixtures filtered by actual kickoff time and completed-match status",
     "Admin-only settings remain hidden from regular members"
   ],
-  "deploymentRevision": "deployfix-4"
+  "deploymentRevision": "sports-auth-repair-1"
 }

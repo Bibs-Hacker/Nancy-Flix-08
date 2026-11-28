@@ -1,0 +1,31 @@
+NANCYFLIX — EMAIL LOGIN + FOOTBALL REPAIR
+
+This repair uses your uploaded Nancy-Flix-08-main base. That ZIP identifies itself as 8.10.1; this repair retains its version rather than downgrading it. Deployment revision: sports-auth-repair-1.
+
+FIXES
+- Removed the rule hiding email/password login, registration and auth tabs.
+- Kept Google, guest browsing, password reset and existing email-code/link options.
+- Login prevents duplicate submissions, shows progress and restores its button on failure.
+- Fixed a blank Football body when reopening the section while a request is running.
+- Removed render-time request invalidation so an in-flight response can finish correctly.
+- Added an always-visible Football Refresh button that bypasses the two-minute UI cache.
+- Football requests time out after 12 seconds; failed free-feed requests show retry errors.
+- Updated the service-worker cache revision so the repaired app can replace the old shell.
+
+DEPLOY — SAME FREE VERCEL PROJECT
+1. Back up your current repository. Extract this ZIP.
+2. Upload the extracted CONTENTS to the repository root: index.html and package.json belong at the top level, not inside another folder.
+3. IMPORTANT: repository api/ must contain ONLY index.js. Delete any old api/*.js helpers or api subfolders left from earlier uploads. Uploading a ZIP does not delete stale GitHub files.
+4. Keep lib/handlers and lib/security.js. They are private server files and must not be moved into public/.
+5. Commit. Vercel should build with npm run build, Output Directory public, Node 24.x. Keep your existing host environment variables. No paid service was added.
+6. Wait for Ready / Production, then close and reopen the installed app or hard-refresh the browser.
+7. Test your existing email account under Log in. Also test Google and guest browsing. Open Football, switch tabs and press Refresh.
+
+IF EMAIL LOGIN IS REJECTED
+Firebase Console > Authentication > Sign-in method: ensure Email/Password is enabled. Keep the deployment domain in Authentication > Settings > Authorized domains. Google-only users may need to set an email password using Forgot password, subject to their Firebase account/provider setup. Do not create a duplicate account blindly.
+
+IF SCORES SAY NOT CONNECTED
+That is a server/provider configuration issue, not the previous blank-screen bug. Check API_FOOTBALL_KEY in Vercel and redeploy. Quota limits and upstream downtime still apply. Existing alternative fixture/provider options were preserved; this repair does not guarantee a provider is online.
+
+TESTS
+Build, server unit tests and controlled desktop/mobile browser tests passed. See TESTING_REPORT.md. Real Firebase credentials, email delivery, live score-provider availability, deployed Vercel behavior and video playback were NOT tested here. Confirm those on your actual site before calling the release fully live-tested.
