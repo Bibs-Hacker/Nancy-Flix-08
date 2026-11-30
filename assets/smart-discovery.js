@@ -106,26 +106,40 @@
  function section(title,sub,id){const sec=node('section','section sd-sec');sec.id=id;const head=node('div','sd-sec-head'),h=node('h3');h.append(node('span','bar'),node('span','',title));head.append(h,node('span','',sub));sec.appendChild(head);return sec;}
  function cards(list){const row=node('div','row');row.innerHTML=list.map(cardHTML).join('');return row;}
  function movieFor(x){const m=movies.get(String(x.id));return m||{id:Number(x.id),title:x.label,poster_path:x.poster_path,release_date:x.release_date,genre_ids:x.genre_ids,vote_average:0};}
- async function refresh(){if(refreshing)return refreshing;if(State.view!=='home')return;refreshing=(async()=>{
-  const home=document.getElementById('view-home');if(!home)return;
-  if(!community||Date.now()-communityAt>600000){community=await summary(7);communityAt=Date.now();}
-  if(State.view!=='home')return;
-  ['sdTrendingMovies','sdRecommendedMovies','sdTrendingFootball','sdRecommendedFootball'].forEach(id=>document.getElementById(id)?.remove());
-  const aggregate=community,local=localSummary(7),hasCommunity=aggregate.scope==='community',scopeText=hasCommunity?'Community searches · 7 days':'This device · 7 days';
-  const hot=(aggregate.movies||[]).filter(x=>x.searches>0).map(movieFor);const top=section('Trending Movies',scopeText,'sdTrendingMovies');
-  if(hot.length)top.appendChild(cards(hot.slice(0,12)));else top.appendChild(node('p','sd-note','No NANCYFLIX movie searches recorded yet. The original TMDB Trending rail below is unchanged.'));
-  home.appendChild(top);
-  const p=preferences(),viewed=new Set(Watched.list().map(m=>String(m.id)));const counts=new Map((aggregate.movies||[]).map(x=>[String(x.id),x.searches]));
-  let candidates=[...movies.values()].filter(m=>!viewed.has(String(m.id))&&!p.seen[m.id]);
-  candidates=candidates.map(m=>({m,s:(m.genre_ids||[]).reduce((n,g)=>n+(p.genres[g]||0),0)*3+Math.log1p(counts.get(String(m.id))||0)*2+Math.log1p(m.popularity||0)*.25})).sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.m);
-  const rec=section('Recommended for you','Viewing + genre affinity + search popularity','sdRecommendedMovies');if(candidates.length)rec.appendChild(cards(candidates));else rec.appendChild(node('p','sd-note','Open a few movies to build recommendations. Preferences stay on this device for your account.'));home.appendChild(rec);
-  const available=[...football.values()].filter(f=>FS.accept(f,'live')||FS.upcoming(f));
-  function footballSection(id,heading,list,explain){const sec=section(heading,explain,id),grid=node('div','sd-foot');list.slice(0,8).forEach(f=>{const b=node('button','sd-match');b.type='button';b.append(node('em','',FS.state(f)==='live'?'Live now':'Upcoming'),node('b','',title(f)),node('small','',FS.format(f)));b.onclick=async()=>{selectFootball(f);hide();b.disabled=true;try{const names=teamNames(f),primary=await NFAltFootball.find({home:{name:names[0]},away:{name:names[1]},when:new Date(FS.epoch(f))});if(primary&&primary.channels?.length)NFAltFootball.open(primary);else if(f.sportsrc&&window.NFSRC){const result=await NFSRC.resolve(f);NFAltFootball.open(result);}else{Live.tab='footy';switchView('live');Toast.show('Match discovery','Open this fixture in Football for its provider options.','info');}}catch(e){Live.tab='footy';switchView('live');Toast.show('Provider unavailable','Your original football providers and fallback remain available in Football.','warn');}finally{b.disabled=false;}};grid.appendChild(b);});sec.appendChild(grid);if(!list.length)sec.appendChild(node('p','sd-note','No confirmed live or future fixtures are available yet. Open Football to update the provider schedule.'));home.appendChild(sec);}
-  const footballCounts=new Map((aggregate.matches||[]).map(x=>[norm(x.label),x.searches]));const teamCounts=new Map((aggregate.teams||[]).map(x=>[norm(x.label),x.searches]));
-  const pop=f=>(footballCounts.get(norm(title(f)))||0)+teamNames(f).reduce((n,t)=>n+(teamCounts.get(norm(t))||0),0);
-  footballSection('sdTrendingFootball','Trending Football',available.filter(f=>pop(f)>0).sort((a,b)=>pop(b)-pop(a)),scopeText);
-  footballSection('sdRecommendedFootball','Matches you may like',available.sort((a,b)=>{const affinity=f=>teamNames(f).reduce((n,t)=>n+(p.teams[norm(t)]||0)*3,0)+pop(f);return affinity(b)-affinity(a)||FS.epoch(a)-FS.epoch(b);}),'Favourite teams + search popularity');
- })().finally(()=>{refreshing=null;});return refreshing;}
+ async function refresh(){
+  if(refreshing)return refreshing;
+  const homeMode=State.view==='home';
+  const footballMode=State.view==='live'&&window.Live&&Live.tab==='footy';
+  if(!homeMode&&!footballMode)return;
+  refreshing=(async()=>{
+   const home=document.getElementById('view-home');
+   const footballHost=footballMode?document.getElementById('liveBody'):null;
+   if(homeMode&&!home)return;
+   if(footballMode&&!footballHost)return;
+   if(!community||Date.now()-communityAt>600000){community=await summary(7);communityAt=Date.now();}
+   if(State.view!=='home'&&!(State.view==='live'&&window.Live&&Live.tab==='footy'))return;
+   ['sdTrendingMovies','sdRecommendedMovies','sdTrendingFootball','sdRecommendedFootball'].forEach(id=>document.getElementById(id)?.remove());
+   const aggregate=community,scopeText=aggregate.scope==='community'?'Community searches · 7 days':'This device · 7 days';
+   if(homeMode){
+    const hot=(aggregate.movies||[]).filter(x=>x.searches>0).map(movieFor);const top=section('Trending Movies',scopeText,'sdTrendingMovies');
+    if(hot.length)top.appendChild(cards(hot.slice(0,12)));else top.appendChild(node('p','sd-note','No NANCYFLIX movie searches recorded yet. The original TMDB Trending rail below is unchanged.'));
+    home.appendChild(top);
+    const p=preferences(),viewed=new Set(Watched.list().map(m=>String(m.id)));const counts=new Map((aggregate.movies||[]).map(x=>[String(x.id),x.searches]));
+    let candidates=[...movies.values()].filter(m=>!viewed.has(String(m.id))&&!p.seen[m.id]);
+    candidates=candidates.map(m=>({m,s:(m.genre_ids||[]).reduce((n,g)=>n+(p.genres[g]||0),0)*3+Math.log1p(counts.get(String(m.id))||0)*2+Math.log1p(m.popularity||0)*.25})).sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.m);
+    const rec=section('Recommended for you','Viewing + genre affinity + search popularity','sdRecommendedMovies');if(candidates.length)rec.appendChild(cards(candidates));else rec.appendChild(node('p','sd-note','Open a few movies to build recommendations. Preferences stay on this device for your account.'));home.appendChild(rec);
+   }
+   if(footballMode&&footballHost){
+    const p=preferences();
+    const available=[...football.values()].filter(f=>FS.accept(f,'live')||FS.upcoming(f));
+    function footballSection(id,heading,list,explain){const sec=section(heading,explain,id),grid=node('div','sd-foot');list.slice(0,8).forEach(f=>{const b=node('button','sd-match');b.type='button';b.append(node('em','',FS.state(f)==='live'?'Live now':'Upcoming'),node('b','',title(f)),node('small','',FS.format(f)));b.onclick=async()=>{selectFootball(f);hide();b.disabled=true;try{const names=teamNames(f),primary=await NFAltFootball.find({home:{name:names[0]},away:{name:names[1]},when:new Date(FS.epoch(f))});if(primary&&primary.channels?.length)NFAltFootball.open(primary);else if(f.sportsrc&&window.NFSRC){const result=await NFSRC.resolve(f);NFAltFootball.open(result);}else{Live.tab='footy';switchView('live');Toast.show('Match discovery','Open this fixture in Football for its provider options.','info');}}catch(e){Live.tab='footy';switchView('live');Toast.show('Provider unavailable','Your original football providers and fallback remain available in Football.','warn');}finally{b.disabled=false;}};grid.appendChild(b);});sec.appendChild(grid);if(!list.length)sec.appendChild(node('p','sd-note','No confirmed live or future fixtures are available yet. Open Football to update the provider schedule.'));footballHost.appendChild(sec);}
+    const footballCounts=new Map((aggregate.matches||[]).map(x=>[norm(x.label),x.searches]));const teamCounts=new Map((aggregate.teams||[]).map(x=>[norm(x.label),x.searches]));
+    const pop=f=>(footballCounts.get(norm(title(f)))||0)+teamNames(f).reduce((n,t)=>n+(teamCounts.get(norm(t))||0),0);
+    footballSection('sdTrendingFootball','Trending Football',available.filter(f=>pop(f)>0).sort((a,b)=>pop(b)-pop(a)),scopeText);
+    footballSection('sdRecommendedFootball','Matches you may like',available.sort((a,b)=>{const affinity=f=>teamNames(f).reduce((n,t)=>n+(p.teams[norm(t)]||0)*3,0)+pop(f);return affinity(b)-affinity(a)||FS.epoch(a)-FS.epoch(b);}).slice(0,8),'Favourite teams + search popularity');
+   }
+  })().finally(()=>{refreshing=null;});return refreshing;
+ }
  const homeRender=Home.render.bind(Home);Home.render=async function(){const r=await homeRender(...arguments);warm().then(refresh);refresh();return r;};
  // Reuse the cached existing schedule endpoint, never contact SportSRC ahead of it.
  async function footballWarm(){try{const r=await fetch('/api/football-alt',{signal:AbortSignal.timeout(18000)});const j=await r.json();if(j.success){rememberFootball(j.fixtures||[]);refresh();}}catch(e){}}

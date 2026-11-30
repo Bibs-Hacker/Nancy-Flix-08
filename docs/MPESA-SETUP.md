@@ -1,4 +1,4 @@
-# NancyFlix M-Pesa STK Push setup (v8.10.2)
+# NancyFlix M-Pesa STK Push setup (v8.10.3)
 
 This integration adds Daraja Lipa na M-Pesa Online STK Push while keeping the existing Stripe checkout and Firebase sign-in/membership model.
 
