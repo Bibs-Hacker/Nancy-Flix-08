@@ -1,0 +1,241 @@
+[
+  {
+    "id": "tom-jerry-marathon",
+    "title": "Tom & Jerry · Endless Episode Collection",
+    "desc": "Official WB Kids playlist. Episodes play in sequence and the collection loops when it reaches the end.",
+    "source": "WB Kids",
+    "kind": "playlist",
+    "playlist": "PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM",
+    "cats": [
+      "cartoons",
+      "tom",
+      "stories"
+    ],
+    "year": null,
+    "page": "https://www.youtube.com/playlist?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM",
+    "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM&autoplay=1&loop=1&playlist=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM&rel=0&playsinline=1",
+    "thumb": ""
+  },
+  {
+    "id": "bluey-pizza",
+    "title": "Bluey: Pizza Girls and Friends",
+    "desc": "Full episode compilation from the official Bluey channel",
+    "source": "Bluey - Official Channel",
+    "kind": "video",
+    "video": "UtxqHTxzQbU",
+    "cats": [
+      "cartoons",
+      "stories"
+    ],
+    "year": null,
+    "page": "https://www.youtube.com/watch?v=UtxqHTxzQbU",
+    "embed": "https://www.youtube-nocookie.com/embed/UtxqHTxzQbU?rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/UtxqHTxzQbU/hqdefault.jpg"
+  },
+  {
+    "id": "gumball",
+    "title": "The Amazing World of Gumball",
+    "desc": "Official Cartoon Network UK collection · comedy and adventures",
+    "source": "Cartoon Network UK",
+    "kind": "playlist",
+    "playlist": "PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc",
+    "cats": [
+      "cartoons",
+      "stories"
+    ],
+    "year": null,
+    "page": "https://www.youtube.com/playlist?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc",
+    "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc&rel=0&playsinline=1",
+    "thumb": ""
+  },
+  {
+    "id": "bluey-channel",
+    "title": "Bluey: Official Channel",
+    "desc": "Browse the official channel for its latest clips, episodes and minisodes",
+    "source": "BBC Studios / Bluey",
+    "kind": "channel",
+    "page": "https://www.youtube.com/channel/UCVzLLZkDuFGAE2BGdBuBNBg",
+    "cats": [
+      "cartoons",
+      "stories",
+      "learn"
+    ],
+    "year": null,
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "peppa-channel",
+    "title": "Peppa Pig: New Tales and Episodes",
+    "desc": "Browse new uploads on Peppa Pig’s official channel",
+    "source": "Peppa Pig - Official Channel",
+    "kind": "channel",
+    "page": "https://www.youtube.com/@PeppaPigOfficial/videos",
+    "cats": [
+      "cartoons",
+      "stories",
+      "learn"
+    ],
+    "year": null,
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "gumball-channel",
+    "title": "Gumball: Latest Official Uploads",
+    "desc": "Latest uploads from the official Gumball channel",
+    "source": "The Amazing World of Gumball",
+    "kind": "channel",
+    "page": "https://www.youtube.com/@WorldOfGumballofficial/videos",
+    "cats": [
+      "cartoons"
+    ],
+    "year": null,
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "numberblocks-meet-alphablocks",
+    "title": "Numberblocks & Alphablocks Meet",
+    "desc": "Official learning animation about numbers, letters and early problem-solving",
+    "source": "Numberblocks · Official Channel",
+    "kind": "video",
+    "video": "vcyWm2RmjV8",
+    "cats": [
+      "cartoons",
+      "learn",
+      "stories"
+    ],
+    "year": 2022,
+    "page": "https://www.youtube.com/watch?v=vcyWm2RmjV8",
+    "embed": "https://www.youtube-nocookie.com/embed/vcyWm2RmjV8?rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/vcyWm2RmjV8/hqdefault.jpg"
+  },
+  {
+    "id": "pbs-kids-official",
+    "title": "PBS KIDS · Official Channel",
+    "desc": "Educational clips and programme highlights from PBS KIDS",
+    "source": "PBS KIDS · Verified Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn",
+      "stories"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@PBSKIDS",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "numberblocks-official",
+    "title": "Numberblocks · Official Channel",
+    "desc": "Bright number adventures and early maths learning",
+    "source": "Numberblocks · Official Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@Numberblocks",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "alphablocks-official",
+    "title": "Alphablocks · Official Channel",
+    "desc": "Phonics, letters and playful early-reading animations",
+    "source": "Alphablocks · Official Channel",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "learn"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@officialalphablocks",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "masha-bear-marathon",
+    "title": "Masha and the Bear · Episode Marathon",
+    "desc": "Official verified compilation featuring multiple adventures in one long watch session.",
+    "source": "Masha and The Bear · Official Channel",
+    "kind": "video",
+    "video": "XPVpylrxWMY",
+    "cats": [
+      "cartoons",
+      "stories"
+    ],
+    "year": 2020,
+    "page": "https://www.youtube.com/watch?v=XPVpylrxWMY",
+    "embed": "https://www.youtube-nocookie.com/embed/XPVpylrxWMY?autoplay=1&rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/XPVpylrxWMY/hqdefault.jpg"
+  },
+  {
+    "id": "peppa-family-friends",
+    "title": "Peppa Pig · Meet the Family and Friends",
+    "desc": "Official Peppa Pig episode from the verified Peppa Pig channel.",
+    "source": "Peppa Pig · Official Channel",
+    "kind": "video",
+    "video": "CBfEmt0E8D0",
+    "cats": [
+      "cartoons",
+      "stories",
+      "learn"
+    ],
+    "year": 2016,
+    "page": "https://www.youtube.com/watch?v=CBfEmt0E8D0",
+    "embed": "https://www.youtube-nocookie.com/embed/CBfEmt0E8D0?autoplay=1&rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/CBfEmt0E8D0/hqdefault.jpg"
+  },
+  {
+    "id": "bluey-two-hour-marathon",
+    "title": "Bluey · 2-Hour Full Episode Marathon",
+    "desc": "Official Bluey compilation with 18 full episodes from the verified Bluey channel.",
+    "source": "Bluey · Official Channel",
+    "kind": "video",
+    "video": "61fSXCbzF1M",
+    "cats": [
+      "cartoons",
+      "stories"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/watch?v=61fSXCbzF1M",
+    "embed": "https://www.youtube-nocookie.com/embed/61fSXCbzF1M?autoplay=1&rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/61fSXCbzF1M/hqdefault.jpg"
+  },
+  {
+    "id": "wbkids-official",
+    "title": "WB Kids · Official Cartoon Library",
+    "desc": "Browse the official studio channel for Tom & Jerry, Looney Tunes and Scooby-Doo uploads.",
+    "source": "Warner Bros. · WB Kids",
+    "kind": "channel",
+    "cats": [
+      "cartoons",
+      "tom",
+      "stories"
+    ],
+    "year": 2026,
+    "page": "https://www.youtube.com/@wbkids/videos",
+    "embed": "",
+    "thumb": ""
+  },
+  {
+    "id": "masha-christmas-collection",
+    "title": "Masha and the Bear · Christmas Episode Collection",
+    "desc": "Another official multi-episode compilation with different adventures from the verified studio channel.",
+    "source": "Masha and The Bear · Official Channel",
+    "kind": "video",
+    "video": "gweAynauKMs",
+    "cats": [
+      "cartoons",
+      "stories"
+    ],
+    "year": 2020,
+    "page": "https://www.youtube.com/watch?v=gweAynauKMs",
+    "embed": "https://www.youtube-nocookie.com/embed/gweAynauKMs?autoplay=1&rel=0&playsinline=1",
+    "thumb": "https://i.ytimg.com/vi/gweAynauKMs/hqdefault.jpg"
+  }
+]
