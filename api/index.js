@@ -11,6 +11,7 @@ const services = Object.freeze({
  kids:()=>require('../lib/handlers/kids'),
  live:()=>require('../lib/handlers/live'),
  livecheck:()=>require('../lib/handlers/livecheck'),
+ mpesa:()=>require('../lib/handlers/mpesa'),
  share:()=>require('../lib/handlers/share'),
  sportsrc:()=>require('../lib/handlers/sportsrc'),
  'stripe-verify':()=>require('../lib/handlers/stripe-verify'),

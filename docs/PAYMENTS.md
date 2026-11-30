@@ -22,3 +22,8 @@ Use Stripe TEST mode and test card 4242 4242 4242 4242, future expiry and any CV
 Free includes public discovery, all themes, football fixtures and match posters. Paid tiers extend queues/history, download quotas, advanced alerts and calendar exports. Full paid movie rights, protected streams, family device enforcement, automatic email reminders and production billing reconciliation are not supplied simply by buying a plan.
 
 Verification checks Stripe at checkout return and stores an entitlement row for restore. Cancellations/refunds are not webhook-reconciled in this bundle. Add and test subscription webhooks before selling a production subscription. A cached browser display is not a server authorization decision.
+
+
+## M-Pesa
+
+See [docs/MPESA-SETUP.md](MPESA-SETUP.md) for the Daraja STK Push integration, KES tier prices, Vercel environment variables, callback URL and Sandbox test procedure. Stripe checkout remains separate.
