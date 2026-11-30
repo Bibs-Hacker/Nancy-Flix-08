@@ -1845,7 +1845,7 @@ window.FB = (function () {
   <div class="nfx-foot">
     <div class="nfx-now"><span class="nfx-dot"></span><span id="splashStage">LOADING YOUR WATCHLIST</span></div>
     <div class="nfx-meter"><i id="splashBar"></i></div>
-    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.1</span></div>
+    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.2</span></div>
   </div>
 </div>
 
@@ -1913,7 +1913,7 @@ window.FB = (function () {
       </div>
       <button type="submit" class="btn primary block" id="regSubmit" style="margin-top:8px" disabled>Create account</button>
     </form>
-    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.1 · Firebase sign-in</div>
+    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.2 · Firebase sign-in</div>
     <div class="demo-note" id="demoNote">Your account, watchlist and settings are saved on this device and stay available offline. With cloud sign-in on, they also follow you to every device you sign in on. Movies, posters and trailers stream live from TMDB.</div>
   </div>
 </div>
@@ -2128,6 +2128,10 @@ const CONFIG = {
      (use plan=yearly on the yearly link). Set VERIFY_ENDPOINT to the
      serverless function in /api so a paid session is confirmed before
      Premium unlocks. Full walkthrough: docs/PAYMENTS.md */
+  MPESA: {
+    STK_PUSH_ENDPOINT: '/api/mpesa/stkpush',
+    STATUS_ENDPOINT: '/api/mpesa/status'
+  },
   STRIPE: {
     LINK_MONTHLY: "",
     LINK_YEARLY: "",
@@ -2239,7 +2243,7 @@ Object.keys(EXTRA_I18N).forEach(l=>{I18N.dict[l]=Object.assign(I18N.dict[l]||{},
 
 /* v4 UI strings: language chooser, install prompts, splash stages, Premium */
 const UI_I18N={
- en:{langTitle1:'Choose your',langTitle2:'language',langDesc:'Pick the language for the interface and movie details. You can change it any time from the globe button.',langSearch:'Search languages…',langContinue:'Continue',langNote:'10 languages · right-to-left supported',langChanged:'Language updated',langCurrent:'Current',langNoResults:'No language matches your search.',premium:'Premium',installTitle:'Install NANCYFLIX',installDesc:'Full-screen app, one tap from your home screen — works offline.',installBtn:'Install',iosTitle:'Add to Home Screen',iosSub:'Safari installs NANCYFLIX in three quick steps.',ios1:'Tap the Share button in Safari’s toolbar.',ios2:'Scroll the share sheet and tap “Add to Home Screen”.',ios3:'Tap “Add” — NANCYFLIX opens full screen, like an app.',gotIt:'Got it',splashS1:'Preparing your cinema',splashS2:'Warming up the projector',splashS3:'Loading your watchlist',splashS4:'Almost there',pvKicker:'NANCYFLIX PREMIUM',pvTitle:'Cinema without limits',pvSub:'One membership. Every device. Cancel anytime.',pvMonthly:'Monthly',pvYearly:'Yearly',pvPerMonth:'/month',pvPerYear:'/year',pvSave:'Save 40%',pvPopular:'Best value',pvCtaMonth:'Go monthly',pvCtaYear:'Go yearly',pvActive:'Premium active',pvRenews:'Renews',pvManage:'Manage subscription',pvRestore:'Restore purchase',pvFreePlan:'You are on the Free plan',pvCurrent:'Current plan',pvBenefits:'What members get',pvF1:'Unlimited trailer queue',pvF1d:'Free holds 3 trailers. Premium never stops the line-up.',pvF2:'30-title watch history',pvF2d:'Free keeps your last 15. Premium keeps 30.',pvF3:'Exclusive Cinematic theme',pvF3d:'The gold-and-violet “Amazing” look, reserved for members.',pvF4:'Premium profile badge',pvF4d:'A gold ring on your avatar everywhere in the app.',pvTrust:'Secure payment by Stripe · Cancel anytime · No hidden fees',pvSetupT:'Payments are not switched on yet',pvSetupD:'Add your two Stripe Payment Links in CONFIG.STRIPE. Step-by-step instructions are in docs/PAYMENTS.md.',pvFaq:'Questions',pvFaq1q:'Can I cancel whenever I want?',pvFaq1a:'Yes. Open Manage subscription to cancel in one tap — you keep Premium until the end of the period you paid for.',pvFaq2q:'What happens to my watchlist if I cancel?',pvFaq2a:'Nothing is deleted. Your watchlist and history stay on your account; only the premium extras go back to Free limits.',pvFaq3q:'Is my card safe?',pvFaq3a:'Card details never touch NANCYFLIX. Stripe hosts the checkout page and processes the payment, so we only receive confirmation that you paid.',pvPending:'Activating your membership',pvPendingD:'Your payment went through but the confirmation has not reached this device yet. Tap “Check again” in a moment — or email devbriannova@gmail.com with your session ID.',pvCheckAgain:'Check again',pvActivated:'Premium activated',pvActivatedD:'Welcome to NANCYFLIX Premium. Everything is unlocked.',pvNeedKeys:'Stripe keys still needed',pvQueueLimited:'Free plan: 3 trailers in the queue',pvHistoryLimited:'Free plan keeps your last 15 titles',pvThemeLocked:'Cinematic theme is a Premium extra',pvBadge:'PREMIUM',pvCancelNote:'No card stored by NANCYFLIX · cancel anytime',pvSignIn:'Sign in to subscribe',pvLoading:'Checking your payment…',pvCancelled:'Checkout cancelled',pvCancelledD:'No charge was made. You can try again any time.',pvStatusFree:'Free',pvSince:'Member since',pvEmailNote:'Receipt sent to',pvSelected:'Selected',pvOr:'or save with yearly',pvSetupHint:'Owner setup: paste LINK_MONTHLY and LINK_YEARLY in CONFIG.STRIPE.'},
+ en:{langTitle1:'Choose your',langTitle2:'language',langDesc:'Pick the language for the interface and movie details. You can change it any time from the globe button.',langSearch:'Search languages…',langContinue:'Continue',langNote:'10 languages · right-to-left supported',langChanged:'Language updated',langCurrent:'Current',langNoResults:'No language matches your search.',premium:'Premium',installTitle:'Install NANCYFLIX',installDesc:'Full-screen app, one tap from your home screen — works offline.',installBtn:'Install',iosTitle:'Add to Home Screen',iosSub:'Safari installs NANCYFLIX in three quick steps.',ios1:'Tap the Share button in Safari’s toolbar.',ios2:'Scroll the share sheet and tap “Add to Home Screen”.',ios3:'Tap “Add” — NANCYFLIX opens full screen, like an app.',gotIt:'Got it',splashS1:'Preparing your cinema',splashS2:'Warming up the projector',splashS3:'Loading your watchlist',splashS4:'Almost there',pvKicker:'NANCYFLIX PREMIUM',pvTitle:'Cinema without limits',pvSub:'One membership. Every device. Cancel anytime.',pvMonthly:'Monthly',pvYearly:'Yearly',pvPerMonth:'/month',pvPerYear:'/year',pvSave:'Save 40%',pvPopular:'Best value',pvCtaMonth:'Go monthly',pvCtaYear:'Go yearly',pvActive:'Premium active',pvRenews:'Renews',pvManage:'Manage subscription',pvRestore:'Restore purchase',pvFreePlan:'You are on the Free plan',pvCurrent:'Current plan',pvBenefits:'What members get',pvF1:'Unlimited trailer queue',pvF1d:'Free holds 3 trailers. Premium never stops the line-up.',pvF2:'30-title watch history',pvF2d:'Free keeps your last 15. Premium keeps 30.',pvF3:'Exclusive Cinematic theme',pvF3d:'The gold-and-violet “Amazing” look, reserved for members.',pvF4:'Premium profile badge',pvF4d:'A gold ring on your avatar everywhere in the app.',pvTrust:'Secure payment by Stripe or M-Pesa · No hidden fees',pvSetupT:'Payments are not switched on yet',pvSetupD:'Add your two Stripe Payment Links in CONFIG.STRIPE. Step-by-step instructions are in docs/PAYMENTS.md.',pvFaq:'Questions',pvFaq1q:'Can I cancel whenever I want?',pvFaq1a:'Yes. Open Manage subscription to cancel in one tap — you keep Premium until the end of the period you paid for.',pvFaq2q:'What happens to my watchlist if I cancel?',pvFaq2a:'Nothing is deleted. Your watchlist and history stay on your account; only the premium extras go back to Free limits.',pvFaq3q:'Is my card safe?',pvFaq3a:'Card details never touch NANCYFLIX. Stripe hosts the checkout page and processes the payment, so we only receive confirmation that you paid.',pvPending:'Activating your membership',pvPendingD:'Your payment went through but the confirmation has not reached this device yet. Tap “Check again” in a moment — or email devbriannova@gmail.com with your session ID.',pvCheckAgain:'Check again',pvActivated:'Premium activated',pvActivatedD:'Welcome to NANCYFLIX Premium. Everything is unlocked.',pvNeedKeys:'Stripe keys still needed',pvQueueLimited:'Free plan: 3 trailers in the queue',pvHistoryLimited:'Free plan keeps your last 15 titles',pvThemeLocked:'Cinematic theme is a Premium extra',pvBadge:'PREMIUM',pvCancelNote:'No card stored by NANCYFLIX · cancel anytime',pvSignIn:'Sign in to subscribe',pvLoading:'Checking your payment…',pvCancelled:'Checkout cancelled',pvCancelledD:'No charge was made. You can try again any time.',pvStatusFree:'Free',pvSince:'Member since',pvEmailNote:'Receipt sent to',pvSelected:'Selected',pvOr:'or save with yearly',pvSetupHint:'Owner setup: paste LINK_MONTHLY and LINK_YEARLY in CONFIG.STRIPE.'},
  sw:{langTitle1:'Chagua',langTitle2:'lugha yako',langDesc:'Chagua lugha ya kiolesura na maelezo ya filamu. Unaweza kubadilisha wakati wowote kupitia kitufe cha globu.',langSearch:'Tafuta lugha…',langContinue:'Endelea',langNote:'Lugha 7 · inasaidia kulia-kushoto',langChanged:'Lugha imebadilishwa',langCurrent:'Ya sasa',langNoResults:'Hakuna lugha inayolingana na utafutaji wako.',premium:'Premium',installTitle:'Sakinisha NANCYFLIX',installDesc:'Programu ya skrini nzima, mbofyo mmoja kutoka skrini yako — inafanya kazi bila mtandao.',installBtn:'Sakinisha',iosTitle:'Ongeza kwenye Skrini ya Nyumbani',iosSub:'Safari husakinisha NANCYFLIX kwa hatua tatu.',ios1:'Gusa kitufe cha Shiriki kwenye pau ya Safari.',ios2:'Sogeza chini na uguse “Ongeza kwenye Skrini ya Nyumbani”.',ios3:'Gusa “Ongeza” — NANCYFLIX hufunguka skrini nzima.',gotIt:'Sawa',splashS1:'Tunatayarisha sinema yako',splashS2:'Tunapasha moto projekta',splashS3:'Tunapakia orodha yako',splashS4:'Karibu kufika',pvKicker:'NANCYFLIX PREMIUM',pvTitle:'Sinema bila kikomo',pvSub:'Uanachama mmoja. Kila kifaa. Ghairi wakati wowote.',pvMonthly:'Kila mwezi',pvYearly:'Kila mwaka',pvPerMonth:'/mwezi',pvPerYear:'/mwaka',pvSave:'Okoa 40%',pvPopular:'Thamani bora',pvCtaMonth:'Chagua mwezi',pvCtaYear:'Chagua mwaka',pvActive:'Premium imewashwa',pvRenews:'Huhuisha',pvManage:'Dhibiti uanachama',pvRestore:'Rejesha ununuzi',pvFreePlan:'Uko kwenye mpango wa Bure',pvCurrent:'Mpango wa sasa',pvBenefits:'Wanachama hupata nini',pvF1:'Foleni ya trela bila kikomo',pvF1d:'Bure hubeba trela 3. Premium haikomi foleni.',pvF2:'Historia ya filamu 30',pvF2d:'Bure huhifadhi 15 za mwisho. Premium huhifadhi 30.',pvF3:'Mandhari ya kipekee ya Cinematic',pvF3d:'Muonekano wa dhahabu na zambarau, kwa wanachama pekee.',pvF4:'Beji ya wasifu wa Premium',pvF4d:'Pete ya dhahabu kwenye picha yako kote.',pvTrust:'Malipo salama kwa Stripe · Ghairi wakati wowote · Hakuna ada za siri',pvSetupT:'Malipo bado hayajawashwa',pvSetupD:'Weka viungo viwili vya Stripe kwenye CONFIG.STRIPE. Maelekezo yamo kwenye docs/PAYMENTS.md.',pvFaq:'Maswali',pvFaq1q:'Naweza kughairi wakati wowote?',pvFaq1a:'Ndiyo. Fungua Dhibiti uanachama kughairi kwa mbofyo mmoja — unaendelea na Premium hadi mwisho wa kipindi ulicholipia.',pvFaq2q:'Orodha yangu itakuwaje nikighairi?',pvFaq2a:'Hakuna kinachofutwa. Orodha na historia zinabaki; ni faida za premium tu zinazorudi kwenye mipaka ya Bure.',pvFaq3q:'Kadi yangu ni salama?',pvFaq3a:'Maelezo ya kadi hayafiki NANCYFLIX. Stripe ndiye anayesimamia ukurasa wa malipo.',pvPending:'Tunawasha uanachama wako',pvPendingD:'Malipo yamekamilika lakini uthibitisho haujafika kwenye kifaa hiki. Gusa “Angalia tena” baada ya muda — au andika devbriannova@gmail.com na kitambulisho cha kipindi.',pvCheckAgain:'Angalia tena',pvActivated:'Premium imewashwa',pvActivatedD:'Karibu NANCYFLIX Premium. Kila kitu kimefunguliwa.',pvNeedKeys:'Funguo za Stripe zinahitajika',pvQueueLimited:'Mpango wa bure: trela 3 kwenye foleni',pvHistoryLimited:'Mpango wa bure huhifadhi filamu 15 za mwisho',pvThemeLocked:'Mandhari ya Cinematic ni faida ya Premium',pvBadge:'PREMIUM',pvCancelNote:'NANCYFLIX haihifadhi kadi · ghairi wakati wowote',pvSignIn:'Ingia ili kujisajili',pvLoading:'Tunakagua malipo yako…',pvCancelled:'Malipo yameghairiwa',pvCancelledD:'Hakuna malipo yaliyofanyika. Unaweza kujaribu tena.',pvStatusFree:'Bure',pvSince:'Mwanachama tangu',pvEmailNote:'Risiti imetumwa kwa',pvSelected:'Imechaguliwa',pvOr:'au okoa kwa mwaka',pvSetupHint:'Mmiliki: weka LINK_MONTHLY na LINK_YEARLY kwenye CONFIG.STRIPE.'},
  fr:{langTitle1:'Choisissez votre',langTitle2:'langue',langDesc:'Choisissez la langue de l’interface et des fiches films. Vous pouvez la changer à tout moment via le bouton globe.',langSearch:'Rechercher une langue…',langContinue:'Continuer',langNote:'7 langues · droite-à-gauche pris en charge',langChanged:'Langue mise à jour',langCurrent:'Actuelle',langNoResults:'Aucune langue ne correspond à votre recherche.',premium:'Premium',installTitle:'Installer NANCYFLIX',installDesc:'Application plein écran, à un geste de votre écran d’accueil — fonctionne hors ligne.',installBtn:'Installer',iosTitle:'Ajouter à l’écran d’accueil',iosSub:'Safari installe NANCYFLIX en trois étapes.',ios1:'Touchez le bouton Partager dans la barre de Safari.',ios2:'Faites défiler et touchez « Sur l’écran d’accueil ».',ios3:'Touchez « Ajouter » — NANCYFLIX s’ouvre en plein écran.',gotIt:'Compris',splashS1:'Préparation de votre cinéma',splashS2:'Le projecteur chauffe',splashS3:'Chargement de votre liste',splashS4:'Presque prêt',pvKicker:'NANCYFLIX PREMIUM',pvTitle:'Le cinéma sans limites',pvSub:'Un abonnement. Tous vos écrans. Annulable à tout moment.',pvMonthly:'Mensuel',pvYearly:'Annuel',pvPerMonth:'/mois',pvPerYear:'/an',pvSave:'−40 %',pvPopular:'Meilleure offre',pvCtaMonth:'Choisir mensuel',pvCtaYear:'Choisir annuel',pvActive:'Premium actif',pvRenews:'Renouvellement',pvManage:'Gérer l’abonnement',pvRestore:'Restaurer l’achat',pvFreePlan:'Vous êtes en offre gratuite',pvCurrent:'Offre actuelle',pvBenefits:'Ce que les membres obtiennent',pvF1:'File de bandes-annonces illimitée',pvF1d:'Le gratuit garde 3 bandes-annonces. Premium ne s’arrête jamais.',pvF2:'Historique de 30 films',pvF2d:'Le gratuit garde les 15 derniers. Premium en garde 30.',pvF3:'Thème Cinématographique exclusif',pvF3d:'Le look or et violet « Amazing », réservé aux membres.',pvF4:'Badge de profil Premium',pvF4d:'Un anneau doré sur votre avatar dans toute l’app.',pvTrust:'Paiement sécurisé par Stripe · Annulable à tout moment · Sans frais cachés',pvSetupT:'Les paiements ne sont pas encore activés',pvSetupD:'Ajoutez vos deux liens de paiement Stripe dans CONFIG.STRIPE. Les étapes sont dans docs/PAYMENTS.md.',pvFaq:'Questions',pvFaq1q:'Puis-je annuler quand je veux ?',pvFaq1a:'Oui. Ouvrez Gérer l’abonnement pour annuler en un geste — vous gardez Premium jusqu’à la fin de la période payée.',pvFaq2q:'Que devient ma liste si j’annule ?',pvFaq2a:'Rien n’est supprimé. Votre liste et votre historique restent ; seuls les extras premium reviennent aux limites gratuites.',pvFaq3q:'Ma carte est-elle en sécurité ?',pvFaq3a:'Les données de carte ne passent jamais par NANCYFLIX. Stripe héberge la page de paiement et traite la transaction.',pvPending:'Activation de votre abonnement',pvPendingD:'Votre paiement est passé mais la confirmation n’est pas encore arrivée sur cet appareil. Touchez « Vérifier à nouveau » — ou écrivez à devbriannova@gmail.com avec votre identifiant de session.',pvCheckAgain:'Vérifier à nouveau',pvActivated:'Premium activé',pvActivatedD:'Bienvenue dans NANCYFLIX Premium. Tout est débloqué.',pvNeedKeys:'Clés Stripe encore nécessaires',pvQueueLimited:'Offre gratuite : 3 bandes-annonces en file',pvHistoryLimited:'L’offre gratuite garde vos 15 derniers titres',pvThemeLocked:'Le thème Cinématographique est un extra Premium',pvBadge:'PREMIUM',pvCancelNote:'Aucune carte stockée par NANCYFLIX · annulable à tout moment',pvSignIn:'Connectez-vous pour vous abonner',pvLoading:'Vérification du paiement…',pvCancelled:'Paiement annulé',pvCancelledD:'Aucun débit effectué. Vous pouvez réessayer à tout moment.',pvStatusFree:'Gratuit',pvSince:'Membre depuis',pvEmailNote:'Reçu envoyé à',pvSelected:'Sélectionné',pvOr:'ou économisez avec l’annuel',pvSetupHint:'Propriétaire : collez LINK_MONTHLY et LINK_YEARLY dans CONFIG.STRIPE.'},
  es:{langTitle1:'Elige tu',langTitle2:'idioma',langDesc:'Elige el idioma de la interfaz y de las fichas de películas. Puedes cambiarlo cuando quieras con el botón del globo.',langSearch:'Buscar idiomas…',langContinue:'Continuar',langNote:'7 idiomas · compatible con derecha a izquierda',langChanged:'Idioma actualizado',langCurrent:'Actual',langNoResults:'Ningún idioma coincide con tu búsqueda.',premium:'Premium',installTitle:'Instalar NANCYFLIX',installDesc:'App a pantalla completa, a un toque de tu inicio — funciona sin conexión.',installBtn:'Instalar',iosTitle:'Añadir a pantalla de inicio',iosSub:'Safari instala NANCYFLIX en tres pasos.',ios1:'Toca el botón Compartir en la barra de Safari.',ios2:'Desliza y toca «Añadir a pantalla de inicio».',ios3:'Toca «Añadir» — NANCYFLIX se abre a pantalla completa.',gotIt:'Entendido',splashS1:'Preparando tu cine',splashS2:'Calentando el proyector',splashS3:'Cargando tu lista',splashS4:'Casi listo',pvKicker:'NANCYFLIX PREMIUM',pvTitle:'Cine sin límites',pvSub:'Una suscripción. Todos tus dispositivos. Cancela cuando quieras.',pvMonthly:'Mensual',pvYearly:'Anual',pvPerMonth:'/mes',pvPerYear:'/año',pvSave:'Ahorra 40%',pvPopular:'Mejor valor',pvCtaMonth:'Elegir mensual',pvCtaYear:'Elegir anual',pvActive:'Premium activo',pvRenews:'Se renueva',pvManage:'Gestionar suscripción',pvRestore:'Restaurar compra',pvFreePlan:'Estás en el plan Gratis',pvCurrent:'Plan actual',pvBenefits:'Lo que incluye la membresía',pvF1:'Cola de tráilers ilimitada',pvF1d:'El plan gratis guarda 3 tráilers. Premium no se detiene.',pvF2:'Historial de 30 títulos',pvF2d:'El gratis guarda los últimos 15. Premium guarda 30.',pvF3:'Tema Cinematográfico exclusivo',pvF3d:'El look oro y violeta «Amazing», solo para miembros.',pvF4:'Insignia de perfil Premium',pvF4d:'Un anillo dorado en tu avatar en toda la app.',pvTrust:'Pago seguro con Stripe · Cancela cuando quieras · Sin cargos ocultos',pvSetupT:'Los pagos aún no están activados',pvSetupD:'Añade tus dos enlaces de pago de Stripe en CONFIG.STRIPE. Los pasos están en docs/PAYMENTS.md.',pvFaq:'Preguntas',pvFaq1q:'¿Puedo cancelar cuando quiera?',pvFaq1a:'Sí. Abre Gestionar suscripción para cancelar con un toque — mantienes Premium hasta el final del periodo pagado.',pvFaq2q:'¿Qué pasa con mi lista si cancelo?',pvFaq2a:'No se borra nada. Tu lista e historial siguen ahí; solo los extras premium vuelven a los límites gratuitos.',pvFaq3q:'¿Mi tarjeta está segura?',pvFaq3a:'Los datos de la tarjeta nunca pasan por NANCYFLIX. Stripe aloja el pago y procesa la transacción.',pvPending:'Activando tu membresía',pvPendingD:'Tu pago se realizó pero la confirmación aún no llegó a este dispositivo. Toca «Comprobar de nuevo» en un momento — o escribe a devbriannova@gmail.com con tu ID de sesión.',pvCheckAgain:'Comprobar de nuevo',pvActivated:'Premium activado',pvActivatedD:'Bienvenido a NANCYFLIX Premium. Todo está desbloqueado.',pvNeedKeys:'Faltan las claves de Stripe',pvQueueLimited:'Plan gratis: 3 tráilers en la cola',pvHistoryLimited:'El plan gratis guarda tus últimos 15 títulos',pvThemeLocked:'El tema Cinematográfico es extra Premium',pvBadge:'PREMIUM',pvCancelNote:'NANCYFLIX no guarda tarjetas · cancela cuando quieras',pvSignIn:'Inicia sesión para suscribirte',pvLoading:'Comprobando tu pago…',pvCancelled:'Pago cancelado',pvCancelledD:'No se realizó ningún cargo. Puedes intentarlo de nuevo.',pvStatusFree:'Gratis',pvSince:'Miembro desde',pvEmailNote:'Recibo enviado a',pvSelected:'Seleccionado',pvOr:'o ahorra con el anual',pvSetupHint:'Propietario: pega LINK_MONTHLY y LINK_YEARLY en CONFIG.STRIPE.'},
@@ -4506,7 +4510,7 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.10.1';
+const APP_VERSION = '8.10.2';
 const WHATS_NEW = [
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
@@ -4624,7 +4628,7 @@ const Entitlement = {
       if (!r.ok) return false;
       const j = await r.json();
       if (j && j.active && ['plus','premium','super'].includes(String(j.plan||'').toLowerCase()) && (!j.expires || new Date(j.expires).getTime() > Date.now())) {
-        Premium.activate({ plan: j.plan || 'premium', expires: j.expires, customer: j.customer, source: 'server' });
+        Premium.activate({ plan: j.plan || 'premium', tier: j.tier || j.plan || 'premium', billing: j.billing || 'm', expires: j.expires, customer: j.customer, source: j.source || 'server' });
         if (!silent) { try { Toast.show('Membership restored', 'Your ' + (j.plan || 'premium') + ' plan is active on this device too.', 'ok', 5000); } catch (e) {} }
         return true;
       }
@@ -4636,15 +4640,15 @@ const Entitlement = {
 /* ---------- 4. Three-tier Premium ---------- */
 const TIERS = [
   {
-    id: 'plus', name: 'Plus', m: '$2.99', y: '$24.99', tag: '', groupLabel: 'Our introductory plan',
+    id: 'plus', name: 'Plus', m: '$2.99', y: '$24.99', mKes: 99, yKes: 990, tag: '', groupLabel: 'Our introductory plan',
     items: ['Everything in Free', 'Unlimited trailer queue', '60-title watch history', 'All standard themes', 'HD posters, data-saver off', 'Early access to new releases']
   },
   {
-    id: 'premium', name: 'Premium', m: '$4.99', y: '$39.99', tag: 'Most popular', popular: true, groupLabel: 'Everything in Plus, and:',
+    id: 'premium', name: 'Premium', m: '$4.99', y: '$39.99', mKes: 199, yKes: 1990, tag: 'Most popular', popular: true, groupLabel: 'Everything in Plus, and:',
     items: ['Cinematic Gold + all 9 themes', 'Live TV centre (free channels)', 'Live Football fixtures & reminders', 'Gold profile badge', 'Cross-device watchlist sync', 'Priority feature access']
   },
   {
-    id: 'super', name: 'Super', m: '$9.99', y: '$79.99', tag: 'For families', groupLabel: 'Everything in Premium, and:',
+    id: 'super', name: 'Super', m: '$9.99', y: '$79.99', mKes: 399, yKes: 3990, tag: 'For families', groupLabel: 'Everything in Premium, and:',
     items: ['Up to 10 devices', '4 family profiles', 'Match-day reminders by email', 'Early beta builds', 'Direct support line', 'Download posters for offline']
   }
 ];
@@ -4667,21 +4671,24 @@ Premium.render = function () {
       '<h1 class="pv-title">Pick your seat</h1>' +
       '<p class="pv-sub">Every tier unlocks more of the cinema. Switch or cancel any time.</p>' +
       (active
-        ? '<div class="pv-status"><span class="dotok"></span><div><b>' + esc(t('pvActive')) + ' · ' + esc((d.plan || 'premium').toUpperCase()) + '</b><br><span>' + esc(t('pvRenews')) + ' ' + (d.expires ? fmt(d.expires) : '—') + '</span></div></div>'
+        ? '<div class="pv-status"><span class="dotok"></span><div><b>' + esc(t('pvActive')) + ' · ' + esc((d.tier || d.plan || 'premium').toUpperCase()) + '</b><br><span>' + esc(t('pvRenews')) + ' ' + (d.expires ? fmt(d.expires) : '—') + '</span></div></div>'
         : '<div class="bill-toggle"><button data-cycle="m" class="' + (this.cycle === 'm' ? 'on' : '') + '">Monthly</button><button data-cycle="y" class="' + (this.cycle === 'y' ? 'on' : '') + '">Annual <em>save up to 33%</em></button></div>') +
     '</section>' +
-    (isAdmin && !linksOk ? '<div class="pv-banner show"><b>' + esc(t('pvNeedKeys')) + '</b><span>' + esc(t('pvSetupHint')) + '</span></div>' : '') +
+    (isAdmin && !linksOk ? '<div class="pv-banner show"><b>Card checkout is not configured</b><span>Stripe remains optional. M-Pesa checkout uses the secure NancyFlix server configuration.</span></div>' : '') +
+    (!active ? '<section class="mpesa-checkout" style="max-width:520px;margin:18px auto 22px;padding:16px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:16px;background:var(--panel,rgba(255,255,255,.035))"><label for="mpesaPhone" style="display:block;font-weight:700;margin-bottom:8px">M-Pesa phone number</label><input id="mpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" style="box-sizing:border-box;width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--bg,rgba(0,0,0,.2));color:inherit;font:inherit"><small style="display:block;margin-top:8px;opacity:.72">Enter the Safaricom number that should receive the payment prompt. You will approve it with your M-Pesa PIN.</small></section>' : '') +
     '<section class="tiers">' +
       TIERS.map(tier => {
-        const isCur = active && String(d.plan || '').toLowerCase().indexOf(tier.id) === 0;
+        const isCur = active && String(d.tier || d.plan || '').toLowerCase().indexOf(tier.id) === 0;
         const price = this.cycle === 'y' ? tier.y : tier.m;
         const per = this.cycle === 'y' ? '/year' : '/month';
         return '<article class="tier' + (tier.popular ? ' pop' : '') + (isCur ? ' cur' : '') + '">' +
           (tier.tag ? '<span class="tier-tag">' + esc(tier.tag) + '</span>' : '') +
           '<h3>' + esc(tier.name) + '</h3>' +
           '<div class="tier-price">' + esc(price) + '<small>' + per + '</small></div>' +
-          '<div class="tier-bill">' + (this.cycle === 'y' ? 'billed once a year' : 'billed every month') + '</div>' +
-          '<button class="btn ' + (tier.popular ? 'gold' : '') + ' block" data-buy="' + tier.id + '">' + (isCur ? 'Current plan' : 'Get ' + tier.name) + '</button>' +
+          '<div class="tier-bill">Card price · ' + (this.cycle === 'y' ? 'billed once a year' : 'billed every month') + '</div>' +
+          '<div class="tier-bill" style="font-weight:700;color:var(--gold,#e8bd67)">M-Pesa: KSh ' + Number(this.cycle === 'y' ? tier.yKes : tier.mKes).toLocaleString('en-KE') + ' / ' + (this.cycle === 'y' ? 'year' : 'month') + '</div>' +
+          '<button class="btn ' + (tier.popular ? 'gold' : '') + ' block" data-mpesa-buy="' + tier.id + '">Pay with M-Pesa</button>' +
+          '<button class="btn block" data-buy="' + tier.id + '" style="margin-top:7px">' + (isCur ? 'Current plan' : 'Pay by card · ' + tier.name) + '</button>' +
           '<div class="tier-group">' + esc(tier.groupLabel) + '</div>' +
           '<ul class="tier-list">' + tier.items.map(i => '<li>' + chk + '<span>' + esc(i) + '</span></li>').join('') + '</ul>' +
         '</article>';
@@ -4692,11 +4699,51 @@ Premium.render = function () {
     '<p class="pv-note">Fixture lists and free-to-air channels are public information; rights-protected league matches are linked to their official broadcasters, never re-streamed.</p>';
 
   host.querySelectorAll('[data-buy]').forEach(b => { b.onclick = () => this.buy(b.dataset.buy); });
+  host.querySelectorAll('[data-mpesa-buy]').forEach(b => { b.onclick = () => this.buyMpesa(b.dataset.mpesaBuy, this.cycle === 'y' ? 'annual' : 'monthly', b); });
   host.querySelectorAll('[data-cycle]').forEach(b => { b.onclick = () => { this.cycle = b.dataset.cycle; this.render(); }; });
   const po = host.querySelector('#pvPortal'); if (po) po.onclick = () => this.portal();
   const rs = host.querySelector('#pvRestore'); if (rs) rs.onclick = () => { Entitlement.sync(false); this.recheck(); };
   this.refreshChrome();
 };
+Premium.buyMpesa = async function (tierId, cycle, button) {
+  if (!requireAuth()) return;
+  if (!['plus', 'premium', 'super'].includes(String(tierId)) || !['monthly', 'annual'].includes(String(cycle))) return;
+  const phoneEl = document.getElementById('mpesaPhone');
+  const phone = String(phoneEl && phoneEl.value || '').trim();
+  if (!phone) { try { Toast.show('M-Pesa number required', 'Enter the phone number that should receive the STK Push.', 'warn', 5000); } catch (e) {} if (phoneEl) phoneEl.focus(); return; }
+  const original = button ? button.textContent : '';
+  if (button) { button.disabled = true; button.textContent = 'Sending prompt…'; }
+  try {
+    const bearer = CONFIG.BACKEND === 'firebase' ? await FB.token() : (State.accessToken || '');
+    const response = await fetch((CONFIG.MPESA && CONFIG.MPESA.STK_PUSH_ENDPOINT) || '/api/mpesa/stkpush', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Bearer ' + bearer },
+      body: JSON.stringify({ plan: tierId, cycle, phone })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok || !result.checkoutRequestId) throw new Error(result.message || (result.error === 'not_configured' ? 'M-Pesa server settings are not complete yet.' : 'Safaricom could not start the payment prompt.'));
+    try { Toast.show('M-Pesa prompt sent', 'Check ' + phone + ' and enter your M-Pesa PIN to approve the payment.', 'info', 6500); } catch (e) {}
+    if (button) button.textContent = 'Waiting for payment…';
+    const statusBase = (CONFIG.MPESA && CONFIG.MPESA.STATUS_ENDPOINT) || '/api/mpesa/status';
+    for (let attempt = 0; attempt < 18; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      const token = CONFIG.BACKEND === 'firebase' ? await FB.token() : (State.accessToken || '');
+      const check = await fetch(statusBase + '?checkoutRequestId=' + encodeURIComponent(result.checkoutRequestId), { headers: { Accept: 'application/json', Authorization: 'Bearer ' + token } });
+      const status = await check.json().catch(() => ({}));
+      if (check.ok && status.status === 'paid') {
+        this.activate({ plan: status.plan || tierId, tier: status.plan || tierId, billing: status.cycle === 'annual' ? 'y' : 'm', expires: status.expires, session: result.checkoutRequestId, source: 'mpesa' });
+        return;
+      }
+      if (check.ok && status.status === 'failed') throw new Error(status.resultDesc || 'The M-Pesa payment was not completed.');
+      if (!check.ok && status.error === 'payment_not_found') throw new Error('We could not find this payment request. Please contact support before trying again.');
+    }
+    try { Toast.show('Payment still pending', 'If you approved the prompt, use Restore purchase in a moment. Your membership will activate only after Safaricom confirms payment.', 'warn', 8000); } catch (e) {}
+  } catch (error) {
+    try { Toast.show('M-Pesa checkout', String(error && error.message || 'Payment could not be started.'), 'err', 7500); } catch (e) {}
+  } finally {
+    if (button && button.isConnected) { button.disabled = false; button.textContent = original || 'Pay with M-Pesa'; }
+  }
+};
+
 Premium.buy = function (tierId) {
   if (!requireAuth()) return;
   if (this.isActive()) { try { Toast.show('Already a member', 'Use Manage subscription to switch plans.', 'info'); } catch (e) {} this.portal(); return; }
@@ -4976,7 +5023,7 @@ window.Live = Live;
     var billing = d.billing || ((raw.indexOf('year') >= 0 || String(d.plan) === 'yearly') ? 'y' : 'm');
     var expires = d.expires || new Date(Date.now() + (billing === 'y' ? 366 : 31) * 864e5).toISOString();
     baseActivate(Object.assign({}, d, { plan: tier, tier: tier, billing: billing, expires: expires }));
-    var cur = Premium.get(); cur.tier = tier; cur.billing = billing; LS.set(Premium.key(), cur);
+    var cur = Premium.get(); cur.plan = tier; cur.tier = tier; cur.billing = billing; LS.set(Premium.key(), cur);
     try { Premium.refreshChrome(); } catch (e) {}
     NF6.applyPlanChrome();
   };
@@ -5955,7 +6002,7 @@ window.Live = Live;
     el.innerHTML = '<span class="tag">' + ic('signal') + 'Now</span><div class="vp"><div class="track" id="nfMarqueeTrack"></div></div>';
     main.parentNode.insertBefore(el, main);
     setMarquee([
-      'NANCYFLIX v8.10.1 is live',
+      'NANCYFLIX v8.10.2 is live',
       'Kenyan and East African channels inside Live TV',
       'Fixtures, results and tables open in the app',
       'Share any match with a private invite link',

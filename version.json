@@ -1,6 +1,6 @@
 {
-  "version": "8.10.1",
-  "build": "2026-11-28",
+  "version": "8.10.2",
+  "build": "2026-11-30",
   "notes": [
     "Newest played fixtures first; upcoming fixtures stay nearest kick-off first",
     "League filter buttons, match counts and sports loading spinners",
@@ -12,7 +12,8 @@
     "Persistent language choice and corrected update notification lifecycle",
     "Verified admin role recognition from Firebase custom claims and configured allowlist",
     "Upcoming fixtures filtered by actual kickoff time and completed-match status",
-    "Admin-only settings remain hidden from regular members"
+    "Admin-only settings remain hidden from regular members",
+    "Added M-Pesa STK Push checkout for Plus, Premium and Super with KES monthly and annual pricing; server-side Safaricom verification and Firebase entitlement activation"
   ],
-  "deploymentRevision": "sports-navigation-2"
+  "deploymentRevision": "mpesa-stkpush-1"
 }

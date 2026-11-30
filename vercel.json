@@ -41,6 +41,18 @@
       "destination": "/api/index?service=sportsrc"
     },
     {
+      "source": "/api/mpesa/stkpush",
+      "destination": "/api/index?service=mpesa&action=stkpush"
+    },
+    {
+      "source": "/api/mpesa/status",
+      "destination": "/api/index?service=mpesa&action=status"
+    },
+    {
+      "source": "/api/mpesa/callback",
+      "destination": "/api/index?service=mpesa&action=callback"
+    },
+    {
       "source": "/api/stripe-verify",
       "destination": "/api/index?service=stripe-verify"
     },

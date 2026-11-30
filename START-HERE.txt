@@ -1,7 +1,10 @@
-NANCYFLIX — SPORTS NAVIGATION POLISH
-Version 8.10.1 · revision sports-navigation-2
+NANCYFLIX — M-PESA STK PUSH + SPORTS NAVIGATION
+Version 8.10.2 · revision mpesa-stkpush-1
 
 WHAT CHANGED
+- Added M-Pesa STK Push checkout for Plus, Premium and Super. Monthly/annual prices are KSh 99/990, KSh 199/1,990 and KSh 399/3,990.
+- Added protected server-side payment initiation and status endpoints, Safaricom callback handling, STK Query verification and Firebase entitlement activation. Stripe checkout remains in place.
+- Added docs/MPESA-SETUP.md with the exact Vercel environment variable names, callback URL and Sandbox testing steps.
 - Watch matches now has All leagues, EPL, La Liga, Bundesliga, Serie A, Ligue 1, Champions League and Other buttons, with match counts.
 - League, team search and status filters work together. Selection survives re-rendering during the current session.
 - Finished: newest played matches first, including Show more pagination.
@@ -25,4 +28,4 @@ UPLOAD — YOUR EXISTING VERCEL PROJECT
 IMPORTANT
 League buttons use the competition names supplied by the feed. An empty league/filter shows no matches; it does not invent results. This repair arranges the available fixtures correctly but cannot make the external provider publish missing recent games. Live Firebase sign-in, provider availability and video playback still need checking on your deployed site.
 
-See TESTING_REPORT.md for verification scope. Older documents in this project are historical references; this guide describes the current update.
+See docs/MPESA-SETUP.md for M-Pesa configuration and TESTING_REPORT.md for the existing sports verification scope. The local test/build checks for v8.10.2 are run as part of this update. Older documents in this project are historical references; this guide describes the current update.
