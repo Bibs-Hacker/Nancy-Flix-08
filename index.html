@@ -1786,6 +1786,14 @@ nav .nav button[data-view="live"],#mainNav button[data-view="live"],#bottomNav b
 
 <!-- Email/password, Google and guest choices use the original auth styles. -->
 
+
+<style id="nf-mpesa-inline-styles">
+.mpesa-inline-panel{margin:12px 0 4px;padding:15px;border:1px solid rgba(37,190,120,.32);border-radius:15px;background:linear-gradient(145deg,rgba(20,150,95,.12),rgba(255,255,255,.035));box-shadow:0 12px 28px rgba(0,0,0,.16);animation:nfMpesaIn .2s ease-out}
+.mpesa-inline-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}.mpesa-inline-head b{display:block;font-size:13px}.mpesa-inline-head small{display:block;margin-top:3px;color:var(--muted,#999);font-size:11px;line-height:1.45}
+.mpesa-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#16a66a;color:white;font-weight:900;font-size:16px;box-shadow:0 5px 14px rgba(22,166,106,.25)}
+.mpesa-inline-label{display:block;margin-bottom:7px;font-size:11px;font-weight:800;letter-spacing:.04em}.mpesa-inline-inputrow{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:11px;background:var(--bg,rgba(0,0,0,.22))}.mpesa-inline-inputrow span{font-size:12px;font-weight:800;color:#21b879;white-space:nowrap}.mpesa-inline-inputrow input{min-width:0;width:100%;padding:13px 0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:15px}.mpesa-inline-hint{margin-top:8px;color:var(--muted,#999);font-size:10.5px;line-height:1.5}.mpesa-inline-actions{display:flex;gap:8px;margin-top:13px}.mpesa-inline-actions .btn{flex:1;min-width:0}.mpesa-inline-panel button:disabled{opacity:.6;cursor:wait}@keyframes nfMpesaIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
 </head>
 <body class="noscroll">
 <script id="nf-firebase-proxy">
@@ -2922,7 +2930,7 @@ const Player = {
   _embed(key,title){
     const origin = /^https?:$/.test(location.protocol) ? '&origin='+encodeURIComponent(location.origin) : '';
     const auto=State.settings.autoplay===false?0:1;
-    return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=${auto}&rel=0&playsinline=1&enablejsapi=1${origin}" title="${esc(title||'')} trailer" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=${auto}&autoplay=1&rel=0&playsinline=1&enablejsapi=1${origin}" title="${esc(title||'')} trailer" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   },
   open(title,trailer,movie){
     this._hideMini();
@@ -4510,7 +4518,7 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.10.2';
+const APP_VERSION = '8.10.3';
 const WHATS_NEW = [
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
@@ -4675,7 +4683,6 @@ Premium.render = function () {
         : '<div class="bill-toggle"><button data-cycle="m" class="' + (this.cycle === 'm' ? 'on' : '') + '">Monthly</button><button data-cycle="y" class="' + (this.cycle === 'y' ? 'on' : '') + '">Annual <em>save up to 33%</em></button></div>') +
     '</section>' +
     (isAdmin && !linksOk ? '<div class="pv-banner show"><b>Card checkout is not configured</b><span>Stripe remains optional. M-Pesa checkout uses the secure NancyFlix server configuration.</span></div>' : '') +
-    (!active ? '<section class="mpesa-checkout" style="max-width:520px;margin:18px auto 22px;padding:16px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:16px;background:var(--panel,rgba(255,255,255,.035))"><label for="mpesaPhone" style="display:block;font-weight:700;margin-bottom:8px">M-Pesa phone number</label><input id="mpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX" style="box-sizing:border-box;width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--bg,rgba(0,0,0,.2));color:inherit;font:inherit"><small style="display:block;margin-top:8px;opacity:.72">Enter the Safaricom number that should receive the payment prompt. You will approve it with your M-Pesa PIN.</small></section>' : '') +
     '<section class="tiers">' +
       TIERS.map(tier => {
         const isCur = active && String(d.tier || d.plan || '').toLowerCase().indexOf(tier.id) === 0;
@@ -4705,13 +4712,35 @@ Premium.render = function () {
   const rs = host.querySelector('#pvRestore'); if (rs) rs.onclick = () => { Entitlement.sync(false); this.recheck(); };
   this.refreshChrome();
 };
-Premium.buyMpesa = async function (tierId, cycle, button) {
+Premium.buyMpesa = async function (tierId, cycle, button, phoneOverride) {
   if (!requireAuth()) return;
   if (!['plus', 'premium', 'super'].includes(String(tierId)) || !['monthly', 'annual'].includes(String(cycle))) return;
-  const phoneEl = document.getElementById('mpesaPhone');
-  const phone = String(phoneEl && phoneEl.value || '').trim();
-  if (!phone) { try { Toast.show('M-Pesa number required', 'Enter the phone number that should receive the STK Push.', 'warn', 5000); } catch (e) {} if (phoneEl) phoneEl.focus(); return; }
+  const card = button && button.closest('.tier');
+  if (!phoneOverride) {
+    document.querySelectorAll('.mpesa-inline-panel').forEach(el => el.remove());
+    if (!card) return;
+    const panel = document.createElement('div');
+    panel.className = 'mpesa-inline-panel';
+    panel.innerHTML = '<div class="mpesa-inline-head"><span class="mpesa-mark">M</span><div><b>Pay securely with M-Pesa</b><small>Enter the Safaricom number to receive your payment prompt</small></div></div><label class="mpesa-inline-label" for="mpesaPhone-' + tierId + '">M-Pesa phone number</label><div class="mpesa-inline-inputrow"><span>KE +254</span><input id="mpesaPhone-' + tierId + '" type="tel" inputmode="tel" autocomplete="tel" placeholder="7XX XXX XXX" maxlength="16" aria-label="M-Pesa phone number"></div><div class="mpesa-inline-hint">You will receive an STK Push and approve it using your M-Pesa PIN. NancyFlix never asks for your PIN.</div><div class="mpesa-inline-actions"><button type="button" class="btn gold" data-mpesa-continue>Continue</button><button type="button" class="btn" data-mpesa-cancel>Cancel</button></div>';
+    const mpesaButton = card.querySelector('[data-mpesa-buy]');
+    if (mpesaButton) mpesaButton.insertAdjacentElement('afterend', panel); else card.appendChild(panel);
+    const input = panel.querySelector('input');
+    panel.querySelector('[data-mpesa-cancel]').onclick = () => panel.remove();
+    panel.querySelector('[data-mpesa-continue]').onclick = () => {
+      const phone = String(input.value || '').trim();
+      if (!phone) { input.focus(); input.setCustomValidity('Enter the Safaricom number that should receive the prompt.'); input.reportValidity(); return; }
+      input.setCustomValidity('');
+      this.buyMpesa(tierId, cycle, button, phone);
+    };
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); panel.querySelector('[data-mpesa-continue]').click(); } });
+    input.focus();
+    return;
+  }
+  const phone = String(phoneOverride || '').trim();
+  const panel = card && card.querySelector('.mpesa-inline-panel');
+  const continueButton = panel && panel.querySelector('[data-mpesa-continue]');
   const original = button ? button.textContent : '';
+  if (continueButton) { continueButton.disabled = true; continueButton.textContent = 'Starting…'; }
   if (button) { button.disabled = true; button.textContent = 'Sending prompt…'; }
   try {
     const bearer = CONFIG.BACKEND === 'firebase' ? await FB.token() : (State.accessToken || '');
@@ -4720,7 +4749,11 @@ Premium.buyMpesa = async function (tierId, cycle, button) {
       body: JSON.stringify({ plan: tierId, cycle, phone })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.ok || !result.checkoutRequestId) throw new Error(result.message || (result.error === 'not_configured' ? 'M-Pesa server settings are not complete yet.' : 'Safaricom could not start the payment prompt.'));
+    if (!response.ok || !result.ok || !result.checkoutRequestId) {
+      const detail = result.message || (result.error === 'not_configured' ? 'M-Pesa server settings are not complete yet.' : 'Payment request failed (' + (result.diagnostic || result.error || response.status) + ').');
+      throw new Error(detail);
+    }
+    if (panel) panel.innerHTML = '<div class="mpesa-inline-head"><span class="mpesa-mark">✓</span><div><b>Payment prompt sent</b><small>Check ' + esc(phone) + ' and enter your M-Pesa PIN to approve.</small></div></div><div class="mpesa-inline-hint">Waiting for Safaricom to confirm your payment securely…</div>';
     try { Toast.show('M-Pesa prompt sent', 'Check ' + phone + ' and enter your M-Pesa PIN to approve the payment.', 'info', 6500); } catch (e) {}
     if (button) button.textContent = 'Waiting for payment…';
     const statusBase = (CONFIG.MPESA && CONFIG.MPESA.STATUS_ENDPOINT) || '/api/mpesa/status';
@@ -4736,9 +4769,15 @@ Premium.buyMpesa = async function (tierId, cycle, button) {
       if (check.ok && status.status === 'failed') throw new Error(status.resultDesc || 'The M-Pesa payment was not completed.');
       if (!check.ok && status.error === 'payment_not_found') throw new Error('We could not find this payment request. Please contact support before trying again.');
     }
-    try { Toast.show('Payment still pending', 'If you approved the prompt, use Restore purchase in a moment. Your membership will activate only after Safaricom confirms payment.', 'warn', 8000); } catch (e) {}
+    try { Toast.show('Payment still pending', 'If you approved the prompt, use Restore purchase in a moment. Membership activates only after Safaricom confirms payment.', 'warn', 8000); } catch (e) {}
   } catch (error) {
-    try { Toast.show('M-Pesa checkout', String(error && error.message || 'Payment could not be started.'), 'err', 7500); } catch (e) {}
+    const message = String(error && error.message || 'Payment could not be started.');
+    try { Toast.show('M-Pesa checkout', message, 'err', 9000); } catch (e) {}
+    if (panel) panel.innerHTML = '<div class="mpesa-inline-head"><span class="mpesa-mark">!</span><div><b>Payment could not start</b><small>' + esc(message) + '</small></div></div><div class="mpesa-inline-actions"><button type="button" class="btn" data-mpesa-retry>Try again</button><button type="button" class="btn" data-mpesa-dismiss>Close</button></div>';
+    if (panel) {
+      panel.querySelector('[data-mpesa-retry]').onclick = () => { panel.remove(); this.buyMpesa(tierId, cycle, button); };
+      panel.querySelector('[data-mpesa-dismiss]').onclick = () => panel.remove();
+    }
   } finally {
     if (button && button.isConnected) { button.disabled = false; button.textContent = original || 'Pay with M-Pesa'; }
   }
@@ -4849,6 +4888,7 @@ const Live = {
         }).join('') : '<div class="fx">Schedule feed unavailable right now — open the official schedule link.</div>') + '</div>');
     }
     if (grid) grid.innerHTML = cards.join('');
+    try { if (window.NFSmart && typeof window.NFSmart.refresh === 'function') window.NFSmart.refresh(); } catch (e) {}
   },
   open(ch) {
     let ov = document.getElementById('liveOverlay');
@@ -8162,8 +8202,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var CATS = [['cartoons', 'Popular & newer'], ['tom', 'Tom & Jerry'], ['stories', 'Family adventures'], ['learn', 'Preschool & learning']];
   var state = { cat: 'cartoons', q: '', page: 1, items: [], total: 0, hasMore: false, busy: false, error: '', tab: 'live' };
   var cache = {};
-  var BUILTIN = [{"id": "tom-jerry-gokko", "title": "Tom \u0026 Jerry Gokko", "desc": "Newer-style adventures \u00b7 official WB Kids episode collection", "source": "WB Kids", "kind": "playlist", "playlist": "PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM", "cats": ["cartoons", "tom", "stories"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "tom-jerry-show", "title": "The Tom and Jerry Show", "desc": "Modern TV-series clips and compilations \u00b7 official WB Kids", "source": "WB Kids", "kind": "playlist", "playlist": "PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4", "cats": ["cartoons", "tom"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCqSeh0ZQNQDeR-Qc461ZUs4\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "tom-jerry-food", "title": "Tom \u0026 Jerry Gokko: Fun with Food", "desc": "Official episode compilation \u00b7 no archive films", "source": "WB Kids", "kind": "video", "video": "PIiyREym7FU", "cats": ["cartoons", "tom"], "year": null, "page": "https://www.youtube.com/watch?v=PIiyREym7FU", "embed": "https://www.youtube-nocookie.com/embed/PIiyREym7FU?rel=0\u0026playsinline=1", "thumb": "https://i.ytimg.com/vi/PIiyREym7FU/hqdefault.jpg"}, {"id": "bluey-pizza", "title": "Bluey: Pizza Girls and Friends", "desc": "Full episode compilation from the official Bluey channel", "source": "Bluey - Official Channel", "kind": "video", "video": "UtxqHTxzQbU", "cats": ["cartoons", "stories"], "year": null, "page": "https://www.youtube.com/watch?v=UtxqHTxzQbU", "embed": "https://www.youtube-nocookie.com/embed/UtxqHTxzQbU?rel=0\u0026playsinline=1", "thumb": "https://i.ytimg.com/vi/UtxqHTxzQbU/hqdefault.jpg"}, {"id": "gumball", "title": "The Amazing World of Gumball", "desc": "Official Cartoon Network UK collection \u00b7 comedy and adventures", "source": "Cartoon Network UK", "kind": "playlist", "playlist": "PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc", "cats": ["cartoons", "stories"], "year": null, "page": "https://www.youtube.com/playlist?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc", "embed": "https://www.youtube-nocookie.com/embed/videoseries?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc\u0026rel=0\u0026playsinline=1", "thumb": ""}, {"id": "bluey-channel", "title": "Bluey: Official Channel", "desc": "Browse the official channel for its latest clips, episodes and minisodes", "source": "BBC Studios / Bluey", "kind": "channel", "page": "https://www.youtube.com/channel/UCVzLLZkDuFGAE2BGdBuBNBg", "cats": ["cartoons", "stories", "learn"], "year": null, "embed": "", "thumb": ""}, {"id": "peppa-channel", "title": "Peppa Pig: New Tales and Episodes", "desc": "Browse new uploads on Peppa Pig\u2019s official channel", "source": "Peppa Pig - Official Channel", "kind": "channel", "page": "https://www.youtube.com/@PeppaPigOfficial/videos", "cats": ["cartoons", "stories", "learn"], "year": null, "embed": "", "thumb": ""}, {"id": "gumball-channel", "title": "Gumball: Latest Official Uploads", "desc": "Latest uploads from the official Gumball channel", "source": "The Amazing World of Gumball", "kind": "channel", "page": "https://www.youtube.com/@WorldOfGumballofficial/videos", "cats": ["cartoons"], "year": null, "embed": "", "thumb": ""}];
-  BUILTIN = BUILTIN.concat([{"id": "numberblocks-meet-alphablocks", "title": "Numberblocks & Alphablocks Meet", "desc": "Official learning animation about numbers, letters and early problem-solving", "source": "Numberblocks · Official Channel", "kind": "video", "video": "vcyWm2RmjV8", "cats": ["cartoons", "learn", "stories"], "year": 2022, "page": "https://www.youtube.com/watch?v=vcyWm2RmjV8", "embed": "https://www.youtube-nocookie.com/embed/vcyWm2RmjV8?rel=0&playsinline=1", "thumb": "https://i.ytimg.com/vi/vcyWm2RmjV8/hqdefault.jpg"}, {"id": "pbs-kids-official", "title": "PBS KIDS · Official Channel", "desc": "Educational clips and programme highlights from PBS KIDS", "source": "PBS KIDS · Verified Channel", "kind": "channel", "cats": ["cartoons", "learn", "stories"], "year": 2026, "page": "https://www.youtube.com/@PBSKIDS", "embed": "", "thumb": ""}, {"id": "numberblocks-official", "title": "Numberblocks · Official Channel", "desc": "Bright number adventures and early maths learning", "source": "Numberblocks · Official Channel", "kind": "channel", "cats": ["cartoons", "learn"], "year": 2026, "page": "https://www.youtube.com/@Numberblocks", "embed": "", "thumb": ""}, {"id": "alphablocks-official", "title": "Alphablocks · Official Channel", "desc": "Phonics, letters and playful early-reading animations", "source": "Alphablocks · Official Channel", "kind": "channel", "cats": ["cartoons", "learn"], "year": 2026, "page": "https://www.youtube.com/@officialalphablocks", "embed": "", "thumb": ""}]);
+  var BUILTIN = [{"id":"tom-jerry-marathon","title":"Tom & Jerry · Endless Episode Collection","desc":"Official WB Kids playlist. Episodes play in sequence and the collection loops when it reaches the end.","source":"WB Kids","kind":"playlist","playlist":"PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM","cats":["cartoons","tom","stories"],"year":null,"page":"https://www.youtube.com/playlist?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM","embed":"https://www.youtube-nocookie.com/embed/videoseries?list=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM&autoplay=1&loop=1&playlist=PLJYf0JdTApCr67q5AR5gwC6DMUaPSbzxM&rel=0&playsinline=1","thumb":""},{"id":"bluey-pizza","title":"Bluey: Pizza Girls and Friends","desc":"Full episode compilation from the official Bluey channel","source":"Bluey - Official Channel","kind":"video","video":"UtxqHTxzQbU","cats":["cartoons","stories"],"year":null,"page":"https://www.youtube.com/watch?v=UtxqHTxzQbU","embed":"https://www.youtube-nocookie.com/embed/UtxqHTxzQbU?rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/UtxqHTxzQbU/hqdefault.jpg"},{"id":"gumball","title":"The Amazing World of Gumball","desc":"Official Cartoon Network UK collection · comedy and adventures","source":"Cartoon Network UK","kind":"playlist","playlist":"PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc","cats":["cartoons","stories"],"year":null,"page":"https://www.youtube.com/playlist?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc","embed":"https://www.youtube-nocookie.com/embed/videoseries?list=PLJRBd5RNL15FNVJPiX_0Vw2YHjrkUG3Kc&rel=0&playsinline=1","thumb":""},{"id":"bluey-channel","title":"Bluey: Official Channel","desc":"Browse the official channel for its latest clips, episodes and minisodes","source":"BBC Studios / Bluey","kind":"channel","page":"https://www.youtube.com/channel/UCVzLLZkDuFGAE2BGdBuBNBg","cats":["cartoons","stories","learn"],"year":null,"embed":"","thumb":""},{"id":"peppa-channel","title":"Peppa Pig: New Tales and Episodes","desc":"Browse new uploads on Peppa Pig’s official channel","source":"Peppa Pig - Official Channel","kind":"channel","page":"https://www.youtube.com/@PeppaPigOfficial/videos","cats":["cartoons","stories","learn"],"year":null,"embed":"","thumb":""},{"id":"gumball-channel","title":"Gumball: Latest Official Uploads","desc":"Latest uploads from the official Gumball channel","source":"The Amazing World of Gumball","kind":"channel","page":"https://www.youtube.com/@WorldOfGumballofficial/videos","cats":["cartoons"],"year":null,"embed":"","thumb":""},{"id":"numberblocks-meet-alphablocks","title":"Numberblocks & Alphablocks Meet","desc":"Official learning animation about numbers, letters and early problem-solving","source":"Numberblocks · Official Channel","kind":"video","video":"vcyWm2RmjV8","cats":["cartoons","learn","stories"],"year":2022,"page":"https://www.youtube.com/watch?v=vcyWm2RmjV8","embed":"https://www.youtube-nocookie.com/embed/vcyWm2RmjV8?rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/vcyWm2RmjV8/hqdefault.jpg"},{"id":"pbs-kids-official","title":"PBS KIDS · Official Channel","desc":"Educational clips and programme highlights from PBS KIDS","source":"PBS KIDS · Verified Channel","kind":"channel","cats":["cartoons","learn","stories"],"year":2026,"page":"https://www.youtube.com/@PBSKIDS","embed":"","thumb":""},{"id":"numberblocks-official","title":"Numberblocks · Official Channel","desc":"Bright number adventures and early maths learning","source":"Numberblocks · Official Channel","kind":"channel","cats":["cartoons","learn"],"year":2026,"page":"https://www.youtube.com/@Numberblocks","embed":"","thumb":""},{"id":"alphablocks-official","title":"Alphablocks · Official Channel","desc":"Phonics, letters and playful early-reading animations","source":"Alphablocks · Official Channel","kind":"channel","cats":["cartoons","learn"],"year":2026,"page":"https://www.youtube.com/@officialalphablocks","embed":"","thumb":""},{"id":"masha-bear-marathon","title":"Masha and the Bear · Episode Marathon","desc":"Official verified compilation featuring multiple adventures in one long watch session.","source":"Masha and The Bear · Official Channel","kind":"video","video":"XPVpylrxWMY","cats":["cartoons","stories"],"year":2020,"page":"https://www.youtube.com/watch?v=XPVpylrxWMY","embed":"https://www.youtube-nocookie.com/embed/XPVpylrxWMY?autoplay=1&rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/XPVpylrxWMY/hqdefault.jpg"},{"id":"peppa-family-friends","title":"Peppa Pig · Meet the Family and Friends","desc":"Official Peppa Pig episode from the verified Peppa Pig channel.","source":"Peppa Pig · Official Channel","kind":"video","video":"CBfEmt0E8D0","cats":["cartoons","stories","learn"],"year":2016,"page":"https://www.youtube.com/watch?v=CBfEmt0E8D0","embed":"https://www.youtube-nocookie.com/embed/CBfEmt0E8D0?autoplay=1&rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/CBfEmt0E8D0/hqdefault.jpg"},{"id":"bluey-two-hour-marathon","title":"Bluey · 2-Hour Full Episode Marathon","desc":"Official Bluey compilation with 18 full episodes from the verified Bluey channel.","source":"Bluey · Official Channel","kind":"video","video":"61fSXCbzF1M","cats":["cartoons","stories"],"year":2026,"page":"https://www.youtube.com/watch?v=61fSXCbzF1M","embed":"https://www.youtube-nocookie.com/embed/61fSXCbzF1M?autoplay=1&rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/61fSXCbzF1M/hqdefault.jpg"},{"id":"wbkids-official","title":"WB Kids · Official Cartoon Library","desc":"Browse the official studio channel for Tom & Jerry, Looney Tunes and Scooby-Doo uploads.","source":"Warner Bros. · WB Kids","kind":"channel","cats":["cartoons","tom","stories"],"year":2026,"page":"https://www.youtube.com/@wbkids/videos","embed":"","thumb":""},{"id":"masha-christmas-collection","title":"Masha and the Bear · Christmas Episode Collection","desc":"Another official multi-episode compilation with different adventures from the verified studio channel.","source":"Masha and The Bear · Official Channel","kind":"video","video":"gweAynauKMs","cats":["cartoons","stories"],"year":2020,"page":"https://www.youtube.com/watch?v=gweAynauKMs","embed":"https://www.youtube-nocookie.com/embed/gweAynauKMs?autoplay=1&rel=0&playsinline=1","thumb":"https://i.ytimg.com/vi/gweAynauKMs/hqdefault.jpg"}];
 
   function liveCard(c, i) {
     var initials = String(c.name).replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
@@ -8187,7 +8226,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var chips = CATS.map(function (c) { return '<button data-kidcat="' + c[0] + '" class="' + (state.cat === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('');
     body.innerHTML =
       '<div class="kids-hero"><h2>A free corner for little ones</h2>' +
-      '<p>Tom & Jerry Gokko, Bluey, Gumball, Numberblocks, Alphablocks and PBS KIDS, plus live kids channels. Official free uploads and collections from rights-holders.</p>' +
+      '<p>Tom & Jerry episode collections, Bluey, Masha and the Bear, Peppa Pig, Gumball, Numberblocks, Alphablocks and more official cartoon libraries, plus live kids channels. Official free uploads and collections from rights-holders.</p>' +
       '<div class="pills"><span>Free</span><span>Cartoons</span><span>Story time</span><span>Learning</span></div></div>' +
       '<div class="kids-sec"><h3>Live kids channels</h3><p class="sub">Official broadcaster feeds. Some channels only work in their own country; try another if one does not start.</p>' +
       '<div class="kids-grid">' + LIVE.map(liveCard).join('') + '</div></div>' +
