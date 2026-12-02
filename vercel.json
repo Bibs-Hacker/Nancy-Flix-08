@@ -65,6 +65,10 @@
       "destination": "/api/index?service=welcome"
     },
     {
+      "source": "/api/moviebox",
+      "destination": "/api/index?service=moviebox"
+    },
+    {
       "source": "/s/:id",
       "destination": "/api/index?service=share&id=:id"
     },

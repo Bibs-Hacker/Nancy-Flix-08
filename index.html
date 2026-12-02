@@ -1934,6 +1934,7 @@ window.FB = (function () {
       <div class="drawer-head"><div class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="26" width="42" height="25" rx="3" fill="#e11d2e"/><g transform="rotate(-9 32 20)"><rect x="10" y="14" width="44" height="10" rx="2" fill="#f5f5fa"/><path d="M20 14l-5 10M30 14l-5 10M40 14l-5 10M50 14l-5 10" stroke="#12121c" stroke-width="3" stroke-linecap="round"/></g></svg><span class="t">NANCYFLIX</span></div><button class="drawer-close" id="drawerClose" aria-label="Close menu"><svg class="icon sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
       <button data-view="home" class="active"><svg class="icon sm" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg><span data-i18n="home">Home</span></button>
       <button data-view="genres"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="genres">Genres</span></button>
+      <button data-view="moviebox"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5l3 5M14 5l3 5M7 19l3-5M14 19l3-5"/></svg><span>Movies</span></button>
       <button data-kidsnav="1" id="navKids"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span>Kids</span></button>
       <button data-view="discover"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg><span data-i18n="discover">Discover</span></button>
       <button data-view="watchlist"><svg class="icon sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg><span data-i18n="watchlist">Watchlist</span></button>
@@ -1957,6 +1958,7 @@ window.FB = (function () {
   <main>
     <section id="view-home" class="view show"></section>
     <section id="view-genres" class="view"></section>
+    <section id="view-moviebox" class="view"></section>
     <section id="view-discover" class="view"></section>
     <section id="view-search" class="view"></section>
     <section id="view-watchlist" class="view"></section>
@@ -3777,8 +3779,53 @@ const Legal={
   }
 };
 
+/* ============ MOVIES PROVIDER AREA ============
+   This first adapter uses only the supplied MovieBox download action. It does
+   not pretend the provider exposes catalogue search or a separate stream URL.
+*/
+const MovieBox = {
+  render(){
+    const host=document.getElementById('view-moviebox'); if(!host)return;
+    host.innerHTML=`<div class="section-head"><h2><span class="bar"></span>Full Movies & Downloads</h2><p>Separate from official trailers. Enter a provider title reference to retrieve its available download information.</p></div>
+      <div class="panel-card" style="max-width:760px;margin:18px auto;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(255,255,255,.03))">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="chip">MovieBox provider</span><span class="chip">Quality-aware</span><span class="chip">Movies & episodes</span></div>
+        <label for="mbSubject">Provider subject ID</label><input id="mbSubject" class="field" autocomplete="off" placeholder="e.g. 5608459269503862552" style="width:100%;margin:7px 0 14px">
+        <label for="mbPath">Detail path</label><input id="mbPath" class="field" autocomplete="off" placeholder="e.g. avengers-QExqQyMNiG6" style="width:100%;margin:7px 0 14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="mbSeason">Season (series only)</label><input id="mbSeason" class="field" inputmode="numeric" placeholder="Optional" style="width:100%;margin-top:7px"></div><div><label for="mbEpisode">Episode (series only)</label><input id="mbEpisode" class="field" inputmode="numeric" placeholder="Optional" style="width:100%;margin-top:7px"></div></div>
+        <button id="mbLookup" class="btn primary" style="margin-top:16px">Get movie options</button>
+        <div id="mbResult" aria-live="polite" style="margin-top:18px"></div>
+      </div>
+      <p class="muted" style="max-width:760px;margin:12px auto">Trailers remain in the existing Trailers experience. This provider response currently documents download metadata; streaming is enabled only when the provider returns a genuine playable stream URL. No playback URL is guessed.</p>`;
+    host.querySelector('#mbLookup').onclick=()=>this.lookup();
+  },
+  async lookup(){
+    const host=document.getElementById('view-moviebox'), result=host&&host.querySelector('#mbResult'); if(!result)return;
+    const subjectId=host.querySelector('#mbSubject').value.trim(), detailPath=host.querySelector('#mbPath').value.trim(), se=host.querySelector('#mbSeason').value.trim(), ep=host.querySelector('#mbEpisode').value.trim();
+    if(!/^\d{5,30}$/.test(subjectId)||! /^[a-zA-Z0-9_-]{1,160}$/.test(detailPath)){result.innerHTML='<p class="state">Enter a valid subject ID and detail path.</p>';return;}
+    if((se&&!/^\d{1,3}$/.test(se))||(ep&&!/^\d{1,4}$/.test(ep))|| (!!se!==!!ep)){result.innerHTML='<p class="state">For episodes, enter both season and episode numbers.</p>';return;}
+    const btn=host.querySelector('#mbLookup');btn.disabled=true;btn.textContent='Checking provider…';result.innerHTML='<p class="muted">Contacting the movie provider…</p>';
+    try{
+      const qs=new URLSearchParams({subjectId,detailPath});if(se)qs.set('se',se);if(ep)qs.set('ep',ep);
+      const response=await fetch('/api/moviebox?'+qs.toString(),{headers:{Accept:'application/json'}});const payload=await response.json();
+      if(!response.ok||payload.success===false)throw new Error(payload.message||payload.error||'Provider request failed.');
+      const d=payload.data||payload, dl=d.download||{}, qualities=Array.isArray(dl.qualities)?dl.qualities:[];
+      const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch(_){return '';}};
+      const downloadUrl=safeUrl(dl.url||d.downloadUrl||payload.downloadUrl);
+      const streamUrl=safeUrl(d.streamUrl||payload.streamUrl||d.bestQualityUrl||payload.bestQualityUrl);
+      let html=`<div class="section-head"><h3>${esc(d.title||'Movie details')}</h3><p>${esc(d.description||'Provider returned movie information.')}</p></div><p><b>Type:</b> ${esc(d.type||'Not specified')} &nbsp; <b>Release:</b> ${esc(d.releaseDate||'—')} &nbsp; <b>Rating:</b> ${esc(d.rating??'—')}</p><p><b>Available qualities:</b> ${qualities.length?qualities.map(esc).join(' · '):'Not supplied'}</p>`;
+      if(streamUrl)html+=`<div style="margin:14px 0"><video controls playsinline preload="metadata" style="width:100%;max-height:60vh;background:#000;border-radius:12px" src="${esc(streamUrl)}">Your browser cannot play this media format.</video></div>`;
+      else html+='<p class="muted">No separate streaming URL was returned. Streaming cannot be started from this response.</p>';
+      if(downloadUrl)html+=`<a class="btn primary" href="${esc(downloadUrl)}" target="_blank" rel="noopener noreferrer" download>Download available file</a>`;
+      else html+='<p class="muted">No valid download URL was returned.</p>';
+      if(dl.size||d.fileSize)html+=`<p class="muted">File size: ${esc(dl.size||d.fileSize)}</p>`;
+      result.innerHTML=html;
+    }catch(err){result.innerHTML=`<p class="state">${esc(err.message||'Could not retrieve provider information.')}</p>`;}
+    finally{btn.disabled=false;btn.textContent='Get movie options';}
+  }
+};
+
 /* ============ 21. ROUTING / VIEW SWITCHING ============ */
-const VIEWS={home:Home,discover:Discover,genres:Genres,watchlist:Watchlist,feedback:Feedback,profile:Profile,admin:Admin,search:null};
+const VIEWS={home:Home,discover:Discover,genres:Genres,moviebox:MovieBox,watchlist:Watchlist,feedback:Feedback,profile:Profile,admin:Admin,search:null};
 function switchView(name){
   State.view=name;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
@@ -4518,8 +4565,9 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.10.3';
+const APP_VERSION = '8.11.0';
 const WHATS_NEW = [
+  'Separate full Movies workspace with a MovieBox download metadata adapter',
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
   'Transparent app icon, smart offline status and stronger Light theme contrast',
