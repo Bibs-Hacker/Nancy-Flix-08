@@ -1,5 +1,5 @@
 /* NANCYFLIX service worker — app shell + offline + poster cache */
-const APP_VERSION = '8.11.0';
+const APP_VERSION = '8.10.2';
 const VERSION = 'nancyflix-v'+APP_VERSION+'-mpesa-stkpush-1';
 const CORE = [
   './', './index.html', './manifest.webmanifest', './lib/football-state.js', './assets/smart-discovery.js', './assets/smart-discovery.css',
