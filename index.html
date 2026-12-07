@@ -1853,7 +1853,7 @@ window.FB = (function () {
   <div class="nfx-foot">
     <div class="nfx-now"><span class="nfx-dot"></span><span id="splashStage">LOADING YOUR WATCHLIST</span></div>
     <div class="nfx-meter"><i id="splashBar"></i></div>
-    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.2</span></div>
+    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.4</span></div>
   </div>
 </div>
 
@@ -1883,13 +1883,6 @@ window.FB = (function () {
       <label class="set-row" style="border:0;padding:4px 0"><span class="lbl"><span class="t" style="font-size:13px">Remember me</span></span><span class="switch"><input type="checkbox" id="liRemember" checked><span class="sl"></span></span></label>
       <button type="submit" class="btn primary block" style="margin-top:10px">Sign in</button>
       <div class="auth-alt"><button type="button" id="forgotBtn">Forgot password?</button></div>
-      <div class="otp-box">
-        <div class="auth-or">or sign in with an email link</div>
-        <div class="otp-row"><input type="email" id="otpEmail" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Email for sign-in link"></div>
-        
-        <button type="button" class="btn block" id="otpLink" style="margin-top:8px">Email me a sign-in link</button>
-        <p class="otp-hint" id="otpHint">Prefer no password? Send a secure sign-in link to your email and open it on this device.</p>
-      </div>
     </form>
     <!-- register -->
     <form id="regForm" style="display:none">
@@ -1921,7 +1914,7 @@ window.FB = (function () {
       </div>
       <button type="submit" class="btn primary block" id="regSubmit" style="margin-top:8px" disabled>Create account</button>
     </form>
-    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.2 · Firebase sign-in</div>
+    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.4 · Firebase sign-in</div>
     <div class="demo-note" id="demoNote">Your account, watchlist and settings are saved on this device and stay available offline. With cloud sign-in on, they also follow you to every device you sign in on. Movies, posters and trailers stream live from TMDB.</div>
   </div>
 </div>
@@ -4499,7 +4492,7 @@ async function resumeSession(){
   const sid=Store.session();
   const local=(sid&&Store.users().find(x=>x.id===sid))||null;
   if(HAS_BACKEND&&window.SBX){
-    if(!local)backToAuth('login'); // Never leave a blank screen while Firebase loads.
+    // Wait for the backend's initial auth-state event before showing the sign-in gate.
     try{ const ok = CONFIG.BACKEND==="firebase" ? await FB.resume() : await SBX.resume(); if(ok) return; }catch(e){}
     /* an update or a flaky network must never sign you out: keep the saved device session */
     if(local){
@@ -4518,7 +4511,7 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.10.3';
+const APP_VERSION = '8.10.4';
 const WHATS_NEW = [
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
@@ -4570,10 +4563,7 @@ const UpdateCentre = {
   KEY: 'appVersion', SNOOZE: 'updateSnooze',
   check() {
     if (!State.user || !State.notifications) return;
-    try{
-      const keep=State.notifications.filter(n=>!n.srcVersion||String(n.srcVersion)===String(APP_VERSION));
-      if(keep.length!==State.notifications.length){State.notifications=keep;if(State.user)Store.setNoti(State.user.id,State.notifications);}
-    }catch(e){}
+    // Do not prune historical notifications when the app version changes.
     const prev = LS.get(this.KEY, null);
     if (!prev) { LS.set(this.KEY, APP_VERSION); return; }   /* first run on this device — nothing to update */
     if (prev === APP_VERSION || LS.get('nf8SeenVersion') === APP_VERSION) { return; }
@@ -6042,7 +6032,7 @@ window.Live = Live;
     el.innerHTML = '<span class="tag">' + ic('signal') + 'Now</span><div class="vp"><div class="track" id="nfMarqueeTrack"></div></div>';
     main.parentNode.insertBefore(el, main);
     setMarquee([
-      'NANCYFLIX v8.10.2 is live',
+      'NANCYFLIX v8.10.4 is live',
       'Kenyan and East African channels inside Live TV',
       'Fixtures, results and tables open in the app',
       'Share any match with a private invite link',
@@ -9083,16 +9073,6 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
     var email=(document.getElementById('liEmail').value||'').trim();
     if(!email){msg('Type your email first, then press Forgot password.');return;}
     try{await FB.reset(email);msg('If an account exists, a reset email will arrive. Check spam.');}catch(e){msg(String(e.message||e));}
-  };
-  var linkBtn = document.getElementById('otpLink');
-  if (linkBtn) linkBtn.onclick = function () {
-    var email = (document.getElementById('otpEmail').value || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('Type your email first, then request the link.'); return; }
-    linkBtn.disabled = true;
-    FB.emailLink(email).then(function () {
-      var hint = document.getElementById('otpHint');
-      if (hint) hint.textContent = 'Sign-in link sent to ' + email + '. Open it on this device. If it does not arrive, check spam.';
-    }).catch(function (e) { msg('Could not send the link: ' + String(e && e.message || e)); }).then(function () { linkBtn.disabled = false; });
   };
 })();
 </script>
