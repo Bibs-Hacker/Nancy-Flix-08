@@ -1,11 +1,11 @@
-/* Deterministic NANCYFLIX 8.10.3 build. */
+/* Deterministic NANCYFLIX 8.10.4 build. */
 const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'..');const OUTPUT=path.join(ROOT,'public');
-const APP_VERSION='8.10.3';
+const APP_VERSION='8.10.4';
 const config=JSON.parse(fs.readFileSync(path.join(ROOT,'vercel.json'),'utf8'));
 const version=JSON.parse(fs.readFileSync(path.join(ROOT,'version.json'),'utf8'));
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-if(version.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.10.3';"))throw Error('App version must remain 8.10.2');
+if(version.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.10.4';"))throw Error('App version must match package version 8.10.4');
 
 const apiDir=path.join(ROOT,'api');
 if(!fs.existsSync(path.join(apiDir,'index.js')))throw Error('Missing api/index.js. Upload the repair ZIP to the repository root.');
