@@ -1,10 +1,15 @@
-# NANCYFLIX 8.10.1 — automatic deployment cleanup
+# NANCYFLIX 8.10.4 — sports upgrade foundation
 
-Read **START-HERE.txt**. This repair automatically removes old API entrypoints from the temporary build copy. You can upload all ZIP contents to your existing repository root without manually deleting the old API folder. All 13 original features are retained in `lib/handlers`; only `api/index.js` is deployed.
+NANCYFLIX is a static web app with serverless API handlers for discovery, football, streaming metadata, authentication, Kids, and payments. The production build is generated into `public` by `npm run build`; Vercel deploys the single `api/index.js` gateway while private handlers remain in `lib/handlers`.
 
-Build command: `npm run build`. Output: `public`. Node: `24.x`. App version remains **8.10.1**, deployment revision **deployfix-3**.
+- App version: **8.10.4**
+- Deployment revision: **sports-foundation-1**
+- Node runtime: **24.x** (local verification may use a compatible Node release)
+- Build: `npm run build`
+- Tests: `npm test`
 
+## Upgrade safety
 
-## M-Pesa checkout
+Work on a feature branch, preserve existing Vercel environment variables, and never commit `.env`, Firebase service-account JSON, Stripe secrets, or Safaricom Daraja credentials. Do not replace the production deployment until the build, automated tests, and a staging smoke test pass.
 
-This release includes Safaricom Daraja STK Push integration. See [docs/MPESA-SETUP.md](docs/MPESA-SETUP.md) before configuring the Sandbox environment variables in Vercel. Do not commit private Daraja credentials.
+See `START-HERE-8.10.3.md`, `DEPLOYMENT.md`, `CONFIGURATION.md`, and `SECURITY.md` for existing setup and operational details.
