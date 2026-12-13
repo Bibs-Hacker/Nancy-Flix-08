@@ -7,7 +7,9 @@
   "scope": "./",
   "display": "standalone",
   "display_override": [
-    "standalone"
+    "standalone",
+    "minimal-ui",
+    "browser"
   ],
   "orientation": "any",
   "background_color": "#06060a",

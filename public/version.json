@@ -1,13 +1,7 @@
 {
-  "version": "8.10.4",
-  "build": "2026-12-07",
+  "version": "8.11.1",
+  "build": "2026-12-14",
   "notes": [
-    "Removed the passwordless email-link sign-in panel; retained password, Google, password reset and registration",
-    "Delayed the sign-in gate until Firebase has resolved the persisted authentication state",
-    "Preserved historical in-app notifications across app version upgrades",
-    "Kept update notices separately dismissible from historical notifications",
-    "Configured the install manifest to request standalone display mode only",
-    "Updated service-worker cache version for the new app shell",
     "Newest played fixtures first; upcoming fixtures stay nearest kick-off first",
     "League filter buttons, match counts and sports loading spinners",
     "Removed email code sign-in; password, Google, email link and guest remain",
@@ -23,7 +17,9 @@
     "M-Pesa callback URL clarified and safe Daraja error diagnostics surfaced in checkout",
     "M-Pesa phone entry now appears inside the selected plan after Pay with M-Pesa is tapped",
     "Moved Trending Football and Matches you may like from Home into the Football workspace",
-    "Expanded Kids catalogue with official multi-episode collections; Tom & Jerry is consolidated into a looping episode playlist"
+    "Expanded Kids catalogue with official multi-episode collections; Tom & Jerry is consolidated into a looping episode playlist",
+    "Added a separate Movies workspace and a server-side MovieBox provider adapter for the supplied download action; existing trailer playback remains unchanged.",
+    "Version consistency patch: app, package, service worker and generated production metadata are validated together."
   ],
-  "deploymentRevision": "auth-persistence-standalone-notifications-1"
+  "deploymentRevision": "moviebox-provider-foundation-2"
 }
