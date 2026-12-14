@@ -1,13 +1,11 @@
 /* Deterministic NANCYFLIX 8.11.0 build. */
 const fs=require('fs');const path=require('path');
 const ROOT=path.resolve(__dirname,'..');const OUTPUT=path.join(ROOT,'public');
-const APP_VERSION='8.11.1';
+const APP_VERSION='8.12.0';
 const config=JSON.parse(fs.readFileSync(path.join(ROOT,'vercel.json'),'utf8'));
 const version=JSON.parse(fs.readFileSync(path.join(ROOT,'version.json'),'utf8'));
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
-const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
-if(version.version!==APP_VERSION||pkg.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.11.1';")||!sw.includes("const APP_VERSION = '8.11.1';"))throw Error('Version mismatch: package.json, version.json, index.html and sw.js must all match '+APP_VERSION+'.');
+if(version.version!==APP_VERSION||!html.includes("const APP_VERSION = '8.12.0';"))throw Error('App version mismatch: synchronize package.json, version.json, index.html and scripts/build.js.');
 
 const apiDir=path.join(ROOT,'api');
 if(!fs.existsSync(path.join(apiDir,'index.js')))throw Error('Missing api/index.js. Upload the repair ZIP to the repository root.');

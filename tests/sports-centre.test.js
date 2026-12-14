@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('fs');const assert=require('assert');
+const js=fs.readFileSync('assets/sports-centre.js','utf8');
+const css=fs.readFileSync('assets/sports-centre.css','utf8');
+const html=fs.readFileSync('index.html','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const version=require('../version.json');
+const pkg=require('../package.json');
+for(const name of ['Live Match Centre','League Centre','Match Details'])assert(js.includes(name),'Missing '+name+' workspace label');
+for(const endpoint of ['fixtures','standings','fixtures/events','fixtures/statistics','fixtures/lineups'])assert(js.includes(endpoint),'Missing '+endpoint+' integration');
+assert(html.includes('/assets/sports-centre.js'),'Sports Centre script is not loaded');
+assert(sw.includes('./assets/sports-centre.js')&&sw.includes('./assets/sports-centre.css'),'Sports Centre assets are not precached');
+assert.strictEqual(pkg.version,version.version);assert.strictEqual(version.version,'8.12.0');
+assert(css.includes('#nfSportsOverlay'),'Sports Centre styles missing');
+assert(!js.includes('API_FOOTBALL_KEY='),'Provider secret must not be embedded in frontend');
+console.log('Sports Centre integration checks passed: entry point, views, API endpoints, PWA assets and version alignment.');
