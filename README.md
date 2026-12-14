@@ -1,16 +1,12 @@
-# NANCYFLIX 8.11.1 — MovieBox Movies Foundation
+# NANCYFLIX 8.12.0
 
-This is the NancyFlix 8.11.1 source package. It preserves the existing movie, football, account, payment, admin and PWA architecture.
+NancyFlix by Dev Brian + Dev Nancy. Existing movie, TV, account and payment workspaces are retained, with a new responsive Sports Centre workspace.
 
 ## Build and test
+- `npm test`
+- `npm run build`
 
-- Node.js: 24.x (the local verification environment may use a compatible Node release)
-- Run `npm test` for the mocked regression suite.
-- Run `npm run build` to generate the Vercel `public` output.
-- Vercel Output Directory: `public`.
+## Sports Centre
+See [SPORTS-CENTRE-8.12.0.md](SPORTS-CENTRE-8.12.0.md) for features, provider requirements and deployment steps.
 
-The build validates that `package.json`, `version.json`, `index.html` and `sw.js` share the same app version. Do not commit private API keys or payment credentials.
-
-## M-Pesa checkout
-
-This release includes Safaricom Daraja STK Push integration. See [docs/MPESA-SETUP.md](docs/MPESA-SETUP.md) before configuring the Sandbox environment variables in Vercel. Do not commit private Daraja credentials.
+The Vercel build outputs the static app to `public`; server-side API handlers remain under `lib/handlers` and are routed through `api/index.js`.
