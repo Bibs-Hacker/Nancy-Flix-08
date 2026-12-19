@@ -1,4 +1,4 @@
-# NANCYFLIX 8.12.1 — Christmas 2026 & Sports Visual Refresh
+# NANCYFLIX 8.12.2 — Christmas 2026 & Sports Visual Refresh
 
 ## Included
 - Seasonal splash treatment with festive lights and Merry Christmas greeting.
