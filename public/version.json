@@ -1,25 +1,15 @@
 {
-  "version": "8.12.0",
-  "build": "2026-12-14",
+  "version": "8.12.1",
+  "build": "2026-12-19",
   "notes": [
-    "Added a dedicated responsive Sports Centre workspace with live matchday view, competition standings and match detail events, lineups and statistics using the existing server-side football proxy.",
-    "Newest played fixtures first; upcoming fixtures stay nearest kick-off first",
-    "League filter buttons, match counts and sports loading spinners",
-    "Removed email code sign-in; password, Google, email link and guest remain",
-    "Seamless duplicated headline groups without mid-loop hero resets",
-    "Restored email/password login and registration alongside Google and guest browsing",
-    "Football view remains visible during pending requests; Refresh bypasses cached scores",
-    "Bounded football requests with retry and fixture-feed error states",
-    "Persistent language choice and corrected update notification lifecycle",
+    "Christmas 2026 seasonal experience: festive splash decorations, medium snowfall and user-triggered bell sound effects",
+    "Visual refresh of the existing Football section while preserving existing provider endpoints and match actions",
+    "Removed the non-working MovieBox Movies workspace and its provider adapter; TMDB movie discovery remains",
+    "Removed passwordless email-link sign-in UI; email/password, Google sign-in, guest browsing and password reset remain",
+    "Improved fallback messaging for provider plan restrictions without adding unsupported API features",
     "Verified admin role recognition from Firebase custom claims and configured allowlist",
-    "Upcoming fixtures filtered by actual kickoff time and completed-match status",
-    "Admin-only settings remain hidden from regular members",
     "Added M-Pesa STK Push checkout for Plus, Premium and Super with KES monthly and annual pricing; server-side Safaricom verification and Firebase entitlement activation",
-    "M-Pesa callback URL clarified and safe Daraja error diagnostics surfaced in checkout",
-    "M-Pesa phone entry now appears inside the selected plan after Pay with M-Pesa is tapped",
-    "Moved Trending Football and Matches you may like from Home into the Football workspace",
-    "Expanded Kids catalogue with official multi-episode collections; Tom & Jerry is consolidated into a looping episode playlist",
-    "Added a separate Movies workspace and a server-side MovieBox provider adapter for the supplied download action; existing trailer playback remains unchanged."
+    "M-Pesa callback URL clarified and safe Daraja error diagnostics surfaced in checkout"
   ],
-  "deploymentRevision": "sports-centre-workspace-1"
+  "deploymentRevision": "christmas-2026-sports-visual-refresh-1"
 }

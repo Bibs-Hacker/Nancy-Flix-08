@@ -1,8 +1,8 @@
 /* NANCYFLIX service worker — app shell + offline + poster cache */
-const APP_VERSION = '8.12.0';
-const VERSION = 'nancyflix-v'+APP_VERSION+'-sports-centre-1';
+const APP_VERSION = '8.12.1';
+const VERSION = 'nancyflix-v'+APP_VERSION+'-christmas-2026-1';
 const CORE = [
-  './', './index.html', './manifest.webmanifest', './lib/football-state.js', './assets/smart-discovery.js', './assets/smart-discovery.css', './assets/sports-centre.js', './assets/sports-centre.css',
+  './', './index.html', './manifest.webmanifest', './lib/football-state.js', './assets/smart-discovery.js', './assets/smart-discovery.css',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './og-share.jpg', './audio/splash.mp3'
 ];
