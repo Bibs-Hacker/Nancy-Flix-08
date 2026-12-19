@@ -1713,15 +1713,6 @@ nav .nav button[data-view="live"],#mainNav button[data-view="live"],#bottomNav b
 .lawgate-foot{display:flex;gap:8px;padding:0 12px 10px;flex-wrap:wrap}
 .lawgate-foot button{background:none;border:0;padding:0;font-size:10px;font-weight:800;color:#ff8d99;text-decoration:underline;cursor:pointer}
 
-/* ---- one-time code sign-in ---- */
-.otp-box{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.02)}
-.otp-box .auth-or{margin:0 0 10px}
-.otp-row{display:flex;gap:8px}
-.otp-row input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font-size:12.5px}
-.otp-row button{flex:0 0 auto;padding:10px 13px;border-radius:10px;border:0;font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e11d2e,#a30f1c);cursor:pointer}
-.otp-row button.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dcdce8}
-.otp-row[hidden]{display:none}
-.otp-hint{margin:8px 0 0;font-size:10px;line-height:1.5;color:#8b8b9f}
 </style>
 <style id="nf17-850">
 /* ===== v8.5.0: new themes, compact football bar, readable light mode ===== */
@@ -1853,7 +1844,7 @@ window.FB = (function () {
   <div class="nfx-foot">
     <div class="nfx-now"><span class="nfx-dot"></span><span id="splashStage">LOADING YOUR WATCHLIST</span></div>
     <div class="nfx-meter"><i id="splashBar"></i></div>
-    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.10.2</span></div>
+    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.12.1</span></div>
   </div>
 </div>
 
@@ -1883,13 +1874,6 @@ window.FB = (function () {
       <label class="set-row" style="border:0;padding:4px 0"><span class="lbl"><span class="t" style="font-size:13px">Remember me</span></span><span class="switch"><input type="checkbox" id="liRemember" checked><span class="sl"></span></span></label>
       <button type="submit" class="btn primary block" style="margin-top:10px">Sign in</button>
       <div class="auth-alt"><button type="button" id="forgotBtn">Forgot password?</button></div>
-      <div class="otp-box">
-        <div class="auth-or">or sign in with an email link</div>
-        <div class="otp-row"><input type="email" id="otpEmail" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Email for sign-in link"></div>
-        
-        <button type="button" class="btn block" id="otpLink" style="margin-top:8px">Email me a sign-in link</button>
-        <p class="otp-hint" id="otpHint">Prefer no password? Send a secure sign-in link to your email and open it on this device.</p>
-      </div>
     </form>
     <!-- register -->
     <form id="regForm" style="display:none">
@@ -1921,7 +1905,7 @@ window.FB = (function () {
       </div>
       <button type="submit" class="btn primary block" id="regSubmit" style="margin-top:8px" disabled>Create account</button>
     </form>
-    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.10.2 · Firebase sign-in</div>
+    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.12.1 · Firebase sign-in</div>
     <div class="demo-note" id="demoNote">Your account, watchlist and settings are saved on this device and stay available offline. With cloud sign-in on, they also follow you to every device you sign in on. Movies, posters and trailers stream live from TMDB.</div>
   </div>
 </div>
@@ -1934,7 +1918,6 @@ window.FB = (function () {
       <div class="drawer-head"><div class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="26" width="42" height="25" rx="3" fill="#e11d2e"/><g transform="rotate(-9 32 20)"><rect x="10" y="14" width="44" height="10" rx="2" fill="#f5f5fa"/><path d="M20 14l-5 10M30 14l-5 10M40 14l-5 10M50 14l-5 10" stroke="#12121c" stroke-width="3" stroke-linecap="round"/></g></svg><span class="t">NANCYFLIX</span></div><button class="drawer-close" id="drawerClose" aria-label="Close menu"><svg class="icon sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
       <button data-view="home" class="active"><svg class="icon sm" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg><span data-i18n="home">Home</span></button>
       <button data-view="genres"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="genres">Genres</span></button>
-      <button data-view="moviebox"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5l3 5M14 5l3 5M7 19l3-5M14 19l3-5"/></svg><span>Movies</span></button>
       <button data-kidsnav="1" id="navKids"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span>Kids</span></button>
       <button data-view="discover"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg><span data-i18n="discover">Discover</span></button>
       <button data-view="watchlist"><svg class="icon sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg><span data-i18n="watchlist">Watchlist</span></button>
@@ -1958,7 +1941,6 @@ window.FB = (function () {
   <main>
     <section id="view-home" class="view show"></section>
     <section id="view-genres" class="view"></section>
-    <section id="view-moviebox" class="view"></section>
     <section id="view-discover" class="view"></section>
     <section id="view-search" class="view"></section>
     <section id="view-watchlist" class="view"></section>
@@ -3779,53 +3761,8 @@ const Legal={
   }
 };
 
-/* ============ MOVIES PROVIDER AREA ============
-   This first adapter uses only the supplied MovieBox download action. It does
-   not pretend the provider exposes catalogue search or a separate stream URL.
-*/
-const MovieBox = {
-  render(){
-    const host=document.getElementById('view-moviebox'); if(!host)return;
-    host.innerHTML=`<div class="section-head"><h2><span class="bar"></span>Full Movies & Downloads</h2><p>Separate from official trailers. Enter a provider title reference to retrieve its available download information.</p></div>
-      <div class="panel-card" style="max-width:760px;margin:18px auto;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(255,255,255,.03))">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="chip">MovieBox provider</span><span class="chip">Quality-aware</span><span class="chip">Movies & episodes</span></div>
-        <label for="mbSubject">Provider subject ID</label><input id="mbSubject" class="field" autocomplete="off" placeholder="e.g. 5608459269503862552" style="width:100%;margin:7px 0 14px">
-        <label for="mbPath">Detail path</label><input id="mbPath" class="field" autocomplete="off" placeholder="e.g. avengers-QExqQyMNiG6" style="width:100%;margin:7px 0 14px">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="mbSeason">Season (series only)</label><input id="mbSeason" class="field" inputmode="numeric" placeholder="Optional" style="width:100%;margin-top:7px"></div><div><label for="mbEpisode">Episode (series only)</label><input id="mbEpisode" class="field" inputmode="numeric" placeholder="Optional" style="width:100%;margin-top:7px"></div></div>
-        <button id="mbLookup" class="btn primary" style="margin-top:16px">Get movie options</button>
-        <div id="mbResult" aria-live="polite" style="margin-top:18px"></div>
-      </div>
-      <p class="muted" style="max-width:760px;margin:12px auto">Trailers remain in the existing Trailers experience. This provider response currently documents download metadata; streaming is enabled only when the provider returns a genuine playable stream URL. No playback URL is guessed.</p>`;
-    host.querySelector('#mbLookup').onclick=()=>this.lookup();
-  },
-  async lookup(){
-    const host=document.getElementById('view-moviebox'), result=host&&host.querySelector('#mbResult'); if(!result)return;
-    const subjectId=host.querySelector('#mbSubject').value.trim(), detailPath=host.querySelector('#mbPath').value.trim(), se=host.querySelector('#mbSeason').value.trim(), ep=host.querySelector('#mbEpisode').value.trim();
-    if(!/^\d{5,30}$/.test(subjectId)||! /^[a-zA-Z0-9_-]{1,160}$/.test(detailPath)){result.innerHTML='<p class="state">Enter a valid subject ID and detail path.</p>';return;}
-    if((se&&!/^\d{1,3}$/.test(se))||(ep&&!/^\d{1,4}$/.test(ep))|| (!!se!==!!ep)){result.innerHTML='<p class="state">For episodes, enter both season and episode numbers.</p>';return;}
-    const btn=host.querySelector('#mbLookup');btn.disabled=true;btn.textContent='Checking provider…';result.innerHTML='<p class="muted">Contacting the movie provider…</p>';
-    try{
-      const qs=new URLSearchParams({subjectId,detailPath});if(se)qs.set('se',se);if(ep)qs.set('ep',ep);
-      const response=await fetch('/api/moviebox?'+qs.toString(),{headers:{Accept:'application/json'}});const payload=await response.json();
-      if(!response.ok||payload.success===false)throw new Error(payload.message||payload.error||'Provider request failed.');
-      const d=payload.data||payload, dl=d.download||{}, qualities=Array.isArray(dl.qualities)?dl.qualities:[];
-      const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch(_){return '';}};
-      const downloadUrl=safeUrl(dl.url||d.downloadUrl||payload.downloadUrl);
-      const streamUrl=safeUrl(d.streamUrl||payload.streamUrl||d.bestQualityUrl||payload.bestQualityUrl);
-      let html=`<div class="section-head"><h3>${esc(d.title||'Movie details')}</h3><p>${esc(d.description||'Provider returned movie information.')}</p></div><p><b>Type:</b> ${esc(d.type||'Not specified')} &nbsp; <b>Release:</b> ${esc(d.releaseDate||'—')} &nbsp; <b>Rating:</b> ${esc(d.rating??'—')}</p><p><b>Available qualities:</b> ${qualities.length?qualities.map(esc).join(' · '):'Not supplied'}</p>`;
-      if(streamUrl)html+=`<div style="margin:14px 0"><video controls playsinline preload="metadata" style="width:100%;max-height:60vh;background:#000;border-radius:12px" src="${esc(streamUrl)}">Your browser cannot play this media format.</video></div>`;
-      else html+='<p class="muted">No separate streaming URL was returned. Streaming cannot be started from this response.</p>';
-      if(downloadUrl)html+=`<a class="btn primary" href="${esc(downloadUrl)}" target="_blank" rel="noopener noreferrer" download>Download available file</a>`;
-      else html+='<p class="muted">No valid download URL was returned.</p>';
-      if(dl.size||d.fileSize)html+=`<p class="muted">File size: ${esc(dl.size||d.fileSize)}</p>`;
-      result.innerHTML=html;
-    }catch(err){result.innerHTML=`<p class="state">${esc(err.message||'Could not retrieve provider information.')}</p>`;}
-    finally{btn.disabled=false;btn.textContent='Get movie options';}
-  }
-};
-
 /* ============ 21. ROUTING / VIEW SWITCHING ============ */
-const VIEWS={home:Home,discover:Discover,genres:Genres,moviebox:MovieBox,watchlist:Watchlist,feedback:Feedback,profile:Profile,admin:Admin,search:null};
+const VIEWS={home:Home,discover:Discover,genres:Genres,watchlist:Watchlist,feedback:Feedback,profile:Profile,admin:Admin,search:null};
 function switchView(name){
   State.view=name;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
@@ -4565,9 +4502,12 @@ async function resumeSession(){
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.12.0';
+const APP_VERSION = '8.12.1';
 const WHATS_NEW = [
-  'Separate full Movies workspace with a MovieBox download metadata adapter',
+  'Christmas 2026 seasonal experience with snowfall, festive lights and optional bell sound effects',
+  'Removed the unavailable MovieBox Movies workspace; the existing TMDB movie experience remains',
+  'Refreshed the existing Football section visually without adding provider-dependent features',
+  'Removed passwordless email-link sign-in; email/password, Google and guest access remain',
   'Detailed match posters with real crests and quick social sharing',
   'Firebase Google sign-in restored; admin tools restricted; guests stay on Free',
   'Transparent app icon, smart offline status and stronger Light theme contrast',
@@ -7301,7 +7241,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (window.Live && window.Live.tab && window.Live.tab !== 'footy') return;
     var html = shellHTML();
     if (ST.configured === false) html += setupHTML();
-    else html += (ST.fallback ? '<p class="nf-note fb-fallback">' + (ST.fallbackWhy === 'quota' ? 'The score provider limit is used up, so these fixtures come from the free schedule feed. Scores return automatically when the provider resets.' : ST.fallbackWhy === 'plan' ? 'Your provider plan blocks that score filter, so these fixtures come from the free schedule feed.' : 'Live scores are unavailable right now, so these fixtures come from the free schedule feed.') + '</p>' : '') + '<div class="fb-list">' + listHTML() + '</div>' +
+    else html += (ST.fallback ? '<p class="nf-note fb-fallback">' + (ST.fallbackWhy === 'quota' ? 'The score provider limit is used up, so these fixtures come from the free schedule feed. Scores return automatically when the provider resets.' : ST.fallbackWhy === 'plan' ? 'Some live-score options are not included with the current provider plan. Showing the available fixture feed instead.' : 'Live scores are unavailable right now, so these fixtures come from the free schedule feed.') + '</p>' : '') + '<div class="fb-list">' + listHTML() + '</div>' +
       '<p class="nf-note">Scores, minutes and fixtures come from API-Football. Kick-off times are shown in East Africa Time (UTC+3). Tap any match for the full view.</p>';
     body.innerHTML = html;
     wire(body);
@@ -8169,59 +8109,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }catch(e){}
   })();
 
-  /* ---------- one-time code sign-in ---------- */
-  var send=document.getElementById('otpSend'), ver=document.getElementById('otpVerify');
-  var row=document.getElementById('otpRow'), code=document.getElementById('otpCode');
-  var email=document.getElementById('otpEmail'), hint=document.getElementById('otpHint');
-  function say(t){ if(hint) hint.textContent=t; }
-  if(send) send.onclick=function(){
-    var e=(email.value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ authMsg('Enter a valid email to get a code.'); return; }
-    if(!(HAS_BACKEND && window.SBX && SBX.sendCode)){ authMsg('Email sign-in is not configured for this deployment yet.','warn'); return; }
-    send.disabled=true; say('Sending your code…');
-    SBX.sendCode(e).then(function(){
-      row.hidden=false; code.focus();
-      say('Email sent to '+e+'. If it shows a 6-digit code, type it below. If it shows a button, tap it and this page opens signed in. Check spam if nothing arrives in a minute.');
-    }).catch(function(err){
-      say('Could not send a code: '+String(err && err.message || err)+'. You can use the email sign-in link button below instead.');
-    }).then(function(){ send.disabled=false; });
-  };
-  if(ver) ver.onclick=function(){
-    var e=(email.value||'').trim(), c=(code.value||'').replace(/\D/g,'');
-    if(c.length<6){ say('Enter the 6-digit code from the email.'); return; }
-    ver.disabled=true; say('Checking the code…');
-    SBX.verifyCode(e,c).then(function(){
-      say('Signed in. Loading your library…');
-    }).catch(function(err){
-      say('Sign-in failed: '+String(err && err.message || err));
-      ver.disabled=false;
-    });
-  };
-  if(code) code.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); if(ver) ver.click(); } });
 
-  /* ---------- terms gate ---------- */
-  var body=document.getElementById('lawGateBody'), agree=document.getElementById('rgAgree');
-  var btn=document.getElementById('regSubmit'), state=document.getElementById('lawGateState');
-  if(body && agree && btn){
-    function atEnd(){ return body.scrollTop + body.clientHeight >= body.scrollHeight - 14; }
-    function unlock(){ if(atEnd()){ agree.disabled=false; if(state && !agree.checked) state.textContent='Tick to agree'; } }
-    body.addEventListener('scroll',unlock,{passive:true});
-    body.addEventListener('wheel',function(){ setTimeout(unlock,60); },{passive:true});
-    setTimeout(function(){ if(body.scrollHeight<=body.clientHeight+6){ agree.disabled=false; if(state) state.textContent='Tick to agree'; } else unlock(); },350);
-    agree.addEventListener('change',function(){
-      btn.disabled=!agree.checked;
-      if(state) state.textContent=agree.checked?'Agreed':'Tick to agree';
-      if(!agree.checked) authMsg('Read the notice to the end and tick the box to create an account.','info');
-    });
-    document.querySelectorAll('[data-lawdoc]').forEach(function(b){
-      b.onclick=function(){ try{ Legal.open(b.dataset.lawdoc); }catch(e){} };
-    });
-  }
-  var reg=document.getElementById('regForm');
-  if(reg) reg.addEventListener('submit',function(ev){
-    var ok=document.getElementById('rgAgree');
-    if(!ok || !ok.checked){ ev.preventDefault(); ev.stopImmediatePropagation(); authMsg('Please scroll the Terms and Privacy notice to the end, then tick the box.','err'); }
-  },true);
 })();
 </script>
 <script id="nf12-kids">
@@ -9132,16 +9020,7 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
     if(!email){msg('Type your email first, then press Forgot password.');return;}
     try{await FB.reset(email);msg('If an account exists, a reset email will arrive. Check spam.');}catch(e){msg(String(e.message||e));}
   };
-  var linkBtn = document.getElementById('otpLink');
-  if (linkBtn) linkBtn.onclick = function () {
-    var email = (document.getElementById('otpEmail').value || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('Type your email first, then request the link.'); return; }
-    linkBtn.disabled = true;
-    FB.emailLink(email).then(function () {
-      var hint = document.getElementById('otpHint');
-      if (hint) hint.textContent = 'Sign-in link sent to ' + email + '. Open it on this device. If it does not arrive, check spam.';
-    }).catch(function (e) { msg('Could not send the link: ' + String(e && e.message || e)); }).then(function () { linkBtn.disabled = false; });
-  };
+
 })();
 </script>
 
@@ -9242,6 +9121,69 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 })();
 
 </script>
+
+
+<style id="nancyflix-christmas-2026">
+:root{--nf-xmas-red:#d9233a;--nf-xmas-green:#16885b;--nf-xmas-gold:#f4c76a}
+/* Seasonal lights and snowfall are decorative layers only; they never intercept controls. */
+#nfChristmasSnow{position:fixed;inset:0;z-index:920;overflow:hidden;pointer-events:none;contain:strict}
+#nfChristmasSnow i{position:absolute;top:-18px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.86);box-shadow:0 0 8px rgba(190,225,255,.45);opacity:var(--o);animation:nfSnowFall var(--d) linear var(--delay) infinite}
+@keyframes nfSnowFall{to{transform:translate3d(var(--drift),110vh,0)}}
+#nfChristmasLights{position:absolute;z-index:8;top:0;left:0;right:0;height:42px;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;padding:0 3vw}
+#nfChristmasLights:before{content:'';position:absolute;left:0;right:0;top:0;height:17px;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0 0 50% 50%;}
+#nfChristmasLights i{position:relative;margin-top:13px;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--bulb);box-shadow:0 0 8px 2px var(--bulb);animation:nfBulbGlow 1.8s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes nfBulbGlow{from{opacity:.48;filter:brightness(.75)}to{opacity:1;filter:brightness(1.3)}}
+#nfChristmasGreeting{position:absolute;z-index:9;top:clamp(42px,8vh,78px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border:1px solid rgba(244,199,106,.35);border-radius:99px;background:rgba(8,18,14,.68);color:#ffe4a5;font-size:clamp(9px,2.2vw,12px);font-weight:900;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 5px 22px rgba(0,0,0,.25)}
+#nfChristmasGreeting span{color:#f5f5f5}
+#nfChristmasBell{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1005;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(244,199,106,.42);background:linear-gradient(145deg,rgba(20,104,72,.96),rgba(9,55,40,.96));color:#ffe2a0;box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 18px rgba(244,199,106,.12);cursor:pointer;transition:transform .2s,filter .2s}
+#nfChristmasBell:hover{transform:translateY(-2px);filter:brightness(1.15)}
+#nfChristmasBell svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#app .topbar{border-bottom:1px solid rgba(244,199,106,.20);box-shadow:0 3px 18px rgba(22,136,91,.06)}
+#app .topbar .brand .t{background:linear-gradient(90deg,#f4c76a,#f4f4f4,#3bc58d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash.nfx-splash{background:radial-gradient(ellipse at 50% 10%,rgba(18,112,75,.23),transparent 48%),radial-gradient(ellipse at 50% 100%,rgba(177,27,49,.18),transparent 55%),#05070a}
+#splash.nfx-splash .nfx-tag{color:#f6d58d}
+#splash.nfx-splash .nfx-tag:after{background:linear-gradient(90deg,transparent,#d9233a,#f4c76a,#16885b,transparent)}
+#splash.nfx-splash .nfx-foot{border-color:rgba(244,199,106,.20)}
+#splash.nfx-splash .nfx-meter i{background:linear-gradient(90deg,#16885b,#f4c76a,#d9233a)}
+/* Sports refresh: visual-only skin over the existing Football tabs, cards and actions. */
+#view-live .fb-bar{padding:10px 12px;border:1px solid rgba(244,199,106,.16);border-radius:15px;background:linear-gradient(110deg,rgba(18,112,75,.12),rgba(255,255,255,.025) 48%,rgba(177,27,49,.10));box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#view-live .fb-tabs{background:rgba(0,0,0,.20);border-color:rgba(255,255,255,.10)}
+#view-live .fb-tabs button.on{background:linear-gradient(135deg,#16885b,#0e5d40);box-shadow:0 5px 15px rgba(22,136,91,.24)}
+#view-live .fb-lgs button{border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));transition:border-color .18s,transform .18s}
+#view-live .fb-lgs button:hover{border-color:rgba(244,199,106,.5);transform:translateY(-1px)}
+#view-live .fb-card,#view-live .fbr-card{border-color:rgba(244,199,106,.13);background:linear-gradient(145deg,rgba(22,136,91,.075),transparent 45%),linear-gradient(315deg,rgba(217,35,58,.055),transparent 50%),var(--surface,#11131a);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+#view-live .fbr-st.live{background:rgba(217,35,58,.17);border-color:rgba(217,35,58,.35)}
+#view-live .fbr-watch{background:linear-gradient(135deg,#16885b,#0e5d40);box-shadow:0 5px 14px rgba(22,136,91,.22)}
+#view-live .fb-fallback{padding:10px 12px;border-radius:12px;border:1px solid rgba(244,199,106,.24);background:rgba(244,199,106,.07);color:var(--text)}
+#view-live .fb-list{gap:12px}
+@media(max-width:560px){#nfChristmasBell{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:39px;height:39px}#nfChristmasGreeting{top:40px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){#nfChristmasSnow i,#nfChristmasLights i{animation:none!important}#nfChristmasBell{transition:none}}
+</style>
+<script id="nancyflix-christmas-2026-js">
+(function(){
+  if(window.__nfChristmas2026)return;window.__nfChristmas2026=true;
+  var colors=['#e53950','#f4c76a','#2bc58b','#f4f4f4','#6db7ff'];
+  function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n;}
+  function init(){
+    if(!document.getElementById('nfChristmasSnow')){
+      var snow=el('div');snow.id='nfChristmasSnow';snow.setAttribute('aria-hidden','true');
+      for(var i=0;i<46;i++){var f=el('i');f.style.setProperty('--x',(Math.random()*100).toFixed(2)+'%');f.style.setProperty('--s',(2+Math.random()*4).toFixed(1)+'px');f.style.setProperty('--o',(0.25+Math.random()*.65).toFixed(2));f.style.setProperty('--d',(11+Math.random()*17).toFixed(1)+'s');f.style.setProperty('--delay',(-Math.random()*24).toFixed(1)+'s');f.style.setProperty('--drift',((Math.random()-.5)*110).toFixed(0)+'px');snow.appendChild(f);}document.body.appendChild(snow);
+    }
+    var splash=document.getElementById('splash');
+    if(splash&&!document.getElementById('nfChristmasLights')){
+      var lights=el('div');lights.id='nfChristmasLights';lights.setAttribute('aria-hidden','true');
+      for(var j=0;j<22;j++){var bulb=el('i');bulb.style.setProperty('--bulb',colors[j%colors.length]);bulb.style.setProperty('--delay',(Math.random()*1.8).toFixed(2)+'s');lights.appendChild(bulb);}splash.appendChild(lights);
+      var greeting=el('div');greeting.id='nfChristmasGreeting';greeting.innerHTML='✦ <span>Merry Christmas</span> · 2026 ✦';splash.appendChild(greeting);
+    }
+    if(!document.getElementById('nfChristmasBell')){
+      var bell=el('button');bell.id='nfChristmasBell';bell.type='button';bell.setAttribute('aria-label','Play Christmas bell sound effect');bell.title='Play Christmas bells';bell.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4M12 3V1"/></svg>';
+      bell.addEventListener('click',function(){try{var a=new Audio('/audio/amb/bells.mp3');a.volume=.55;a.play().catch(function(){});}catch(e){}});document.body.appendChild(bell);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body>
 </html>
 
@@ -9270,7 +9212,6 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
   .field{margin-bottom:9px}
   .field label{margin-bottom:4px;font-size:12px}
   .field input,.field select{padding:10px 12px;font-size:13.5px}
-  .otp-box{margin-top:9px;padding:10px}
   .auth-alt{margin-top:8px!important;font-size:12.5px}
   #auth .btn.block{padding:10px}
 }
@@ -9281,9 +9222,9 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 /* v8.6 daylight system: solid surfaces and high-contrast typography */
 [data-theme=light]{--bg:#eef1f6;--bg-2:#e5eaf2;--surface:#ffffff;--surface-2:#e5eaf2;--text:#172235;--muted:#46556b;--border:#b4c0d1;--accent:#b71229;--accent-2:#a41025;--neon:#a41025;--gold:#775000;--glass:rgba(15,30,50,.05);--glass-br:rgba(15,30,50,.15)}
 [data-theme=light] body{background:#eef1f6;color:var(--text)}
-[data-theme=light] .fbr,[data-theme=light] .fbw-card,[data-theme=light] .nf8-sports,[data-theme=light] .nf8-card,[data-theme=light] .nf8-panel,[data-theme=light] .nfcard-sheet,[data-theme=light] #nf8Update,[data-theme=light] .noti-panel,[data-theme=light] .noti,[data-theme=light] .pv-card,[data-theme=light] .nf8-focus,[data-theme=light] .lawgate,[data-theme=light] .otp-box{background:var(--surface);border-color:var(--border);color:var(--text)}
-[data-theme=light] .fbr-side b,[data-theme=light] .fbr-score,[data-theme=light] .fbr-top b,[data-theme=light] .fbr-bot .ko,[data-theme=light] .fbm-team b,[data-theme=light] .fbm-mid>b,[data-theme=light] .fbw-head h3,[data-theme=light] .nf8-title,[data-theme=light] .noti .nt,[data-theme=light] .noti .nf-act,[data-theme=light] #nf8Update b,[data-theme=light] .lawgate h4,[data-theme=light] .lawgate-body,[data-theme=light] .otp-row input{color:var(--text)}
-[data-theme=light] .pv-sub,[data-theme=light] .fbr-round,[data-theme=light] .fbr-bot,[data-theme=light] .fbr-note,[data-theme=light] .fbr-score.vs,[data-theme=light] .fbr-score em,[data-theme=light] .fbm-facts em,[data-theme=light] .fbm-pill,[data-theme=light] .fbm-ev-row .what,[data-theme=light] .fbm-ev-row .who em,[data-theme=light] .noti .nd,[data-theme=light] #nf8Update .sub,[data-theme=light] .fbw-legal,[data-theme=light] .fbw-sec,[data-theme=light] .lawgate-ok,[data-theme=light] .otp-hint,[data-theme=light] .auth-or{color:var(--muted)}
+[data-theme=light] .fbr,[data-theme=light] .fbw-card,[data-theme=light] .nf8-sports,[data-theme=light] .nf8-card,[data-theme=light] .nf8-panel,[data-theme=light] .nfcard-sheet,[data-theme=light] #nf8Update,[data-theme=light] .noti-panel,[data-theme=light] .noti,[data-theme=light] .pv-card,[data-theme=light] .nf8-focus,[data-theme=light] .lawgate{background:var(--surface);border-color:var(--border);color:var(--text)}
+[data-theme=light] .fbr-side b,[data-theme=light] .fbr-score,[data-theme=light] .fbr-top b,[data-theme=light] .fbr-bot .ko,[data-theme=light] .fbm-team b,[data-theme=light] .fbm-mid>b,[data-theme=light] .fbw-head h3,[data-theme=light] .nf8-title,[data-theme=light] .noti .nt,[data-theme=light] .noti .nf-act,[data-theme=light] #nf8Update b,[data-theme=light] .lawgate h4,[data-theme=light] .lawgate-body{color:var(--text)}
+[data-theme=light] .pv-sub,[data-theme=light] .fbr-round,[data-theme=light] .fbr-bot,[data-theme=light] .fbr-note,[data-theme=light] .fbr-score.vs,[data-theme=light] .fbr-score em,[data-theme=light] .fbm-facts em,[data-theme=light] .fbm-pill,[data-theme=light] .fbm-ev-row .what,[data-theme=light] .fbm-ev-row .who em,[data-theme=light] .noti .nd,[data-theme=light] #nf8Update .sub,[data-theme=light] .fbw-legal,[data-theme=light] .fbw-sec,[data-theme=light] .lawgate-ok,[data-theme=light] .auth-or{color:var(--muted)}
 [data-theme=light] .fbr-card,[data-theme=light] .fbr-watch.soon,[data-theme=light] .fbr-st,[data-theme=light] .fbm-pill,[data-theme=light] .noti .nf-act,[data-theme=light] .otp-row button.ghost,[data-theme=light] .nfcard-x,[data-theme=light] .fbw-x{background:var(--surface-2);border-color:var(--border);color:var(--text)}
 [data-theme=light] .fbr-st.live,[data-theme=light] .fbm-pill.live,[data-theme=light] .fb-steps a,[data-theme=light] .lawgate-foot button,[data-theme=light] .noti .ni,[data-theme=light] .fbw-opt .go{color:#a41025}
 [data-theme=light] .fb-steps{color:var(--text)}
@@ -9301,8 +9242,8 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 /* Media screens, splash and auth hero intentionally remain dark. */
 [data-theme=light] #auth input{background:#171722;color:#f5f5fa;border-color:#56566e}
 [data-theme=light] #auth input::placeholder{color:#b5b5c6}
-[data-theme=light] #auth .lawgate,[data-theme=light] #auth .otp-box{background:#12121c;color:#f5f5fa;border-color:#56566e}
-[data-theme=light] #auth .lawgate h4,[data-theme=light] #auth .lawgate-body,[data-theme=light] #auth .lawgate-ok,[data-theme=light] #auth .otp-hint,[data-theme=light] #auth .auth-or{color:#c9c9da}
+[data-theme=light] #auth .lawgate{background:#12121c;color:#f5f5fa;border-color:#56566e}
+[data-theme=light] #auth .lawgate h4,[data-theme=light] #auth .lawgate-body,[data-theme=light] #auth .lawgate-ok,[data-theme=light] #auth .auth-or{color:#c9c9da}
 #connectionPanel[hidden],#connectionChip[hidden]{display:none!important}
 #connectionPanel{position:fixed;z-index:1490;left:50%;transform:translateX(-50%);top:calc(var(--nf-top-h,64px) + 12px);width:min(460px,calc(100vw - 24px));padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--accent);color:var(--text);box-shadow:var(--shadow)}
 #connectionPanel strong{font-size:18px}#connectionPanel p{font-size:13px;line-height:1.55;color:var(--muted);margin:7px 0 14px}#connectionPanel>div{display:flex;gap:8px;flex-wrap:wrap}
@@ -9623,4 +9564,3 @@ try { completeEmailLink().catch(function () {}); } catch (e) {}
 
 
 <script src="/assets/smart-discovery.js"></script>
-<script src="/assets/sports-centre.js" defer></script>

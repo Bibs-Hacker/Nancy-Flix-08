@@ -1,12 +1,10 @@
-# NANCYFLIX 8.12.0
+# NANCYFLIX 8.10.1 — automatic deployment cleanup
 
-NancyFlix by Dev Brian + Dev Nancy. Existing movie, TV, account and payment workspaces are retained, with a new responsive Sports Centre workspace.
+Read **START-HERE.txt**. This repair automatically removes old API entrypoints from the temporary build copy. You can upload all ZIP contents to your existing repository root without manually deleting the old API folder. All 13 original features are retained in `lib/handlers`; only `api/index.js` is deployed.
 
-## Build and test
-- `npm test`
-- `npm run build`
+Build command: `npm run build`. Output: `public`. Node: `24.x`. App version remains **8.10.1**, deployment revision **deployfix-3**.
 
-## Sports Centre
-See [SPORTS-CENTRE-8.12.0.md](SPORTS-CENTRE-8.12.0.md) for features, provider requirements and deployment steps.
 
-The Vercel build outputs the static app to `public`; server-side API handlers remain under `lib/handlers` and are routed through `api/index.js`.
+## M-Pesa checkout
+
+This release includes Safaricom Daraja STK Push integration. See [docs/MPESA-SETUP.md](docs/MPESA-SETUP.md) before configuring the Sandbox environment variables in Vercel. Do not commit private Daraja credentials.
