@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/admin-users",
+      "destination": "/api/index?service=admin-users"
+    },
+    {
       "source": "/api/auth-code",
       "destination": "/api/index?service=auth-code"
     },
@@ -31,6 +35,10 @@
     {
       "source": "/api/livecheck",
       "destination": "/api/index?service=livecheck"
+    },
+    {
+      "source": "/api/share-card",
+      "destination": "/api/index?service=share&action=upload"
     },
     {
       "source": "/api/share",

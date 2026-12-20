@@ -49,7 +49,7 @@ Pure static hosting can show the frontend, but it cannot run the bundled authent
 
 - Upload `api/share.js`, `api/kids.js`, `vercel.json`, `og-share.jpg` and the new `lib/` folder together with `index.html`, `sw.js`, `version.json`, `audio/` and `api/football-alt.js`. Delete `api/share-image.js`, `api/share-card.js` and `api/lib/` from the repository: they are gone in this build and would push the deployment over the free function limit.
 - Set `APP_URL` to the public HTTPS address of the deployment. Share links use it to build an absolute poster URL. Without it the request host is used, which is correct for Vercel but not for every proxy.
-- Poster uploads use Supabase Storage when `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` exist. Without them the share link still opens the `/s/` page and shows the default `og-share.jpg` card, so a preview image always appears.
+- Poster uploads require durable Supabase Storage (`SUPABASE_URL` + `SUPABASE_SERVICE_KEY`) or Firebase Admin Storage. The app does not report a custom poster upload as successful when durable storage is unavailable; match links fall back to the default Open Graph card with match details.
 - WhatsApp fetches a link preview once and caches it. Sharing a link you already sent before the update can keep the old preview until that cache expires; test with a new link.
 - Kids channels are official public feeds. The cartoon library is the Internet Archive public collection and plays in the archive's own player.
 

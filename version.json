@@ -1,6 +1,6 @@
 {
-  "version": "8.12.2",
-  "build": "2026-12-19",
+  "version": "8.12.3",
+  "build": "2026-12-20",
   "notes": [
     "Christmas 2026 seasonal experience: festive splash decorations, medium snowfall and user-triggered bell sound effects",
     "Visual refresh of the existing Football section while preserving existing provider endpoints and match actions",
@@ -9,7 +9,10 @@
     "Improved fallback messaging for provider plan restrictions without adding unsupported API features",
     "Verified admin role recognition from Firebase custom claims and configured allowlist",
     "Added M-Pesa STK Push checkout for Plus, Premium and Super with KES monthly and annual pricing; server-side Safaricom verification and Firebase entitlement activation",
-    "M-Pesa callback URL clarified and safe Daraja error diagnostics surfaced in checkout"
+    "M-Pesa callback URL clarified and safe Daraja error diagnostics surfaced in checkout",
+    "Fixed startup auth-state race: splash remains visible until Firebase session restoration resolves.",
+    "Added secure Firebase Admin member directory reconciliation for verified admins; missing Firestore user profiles are repaired without overwriting existing profiles.",
+    "Added durable match-poster and match-metadata storage through Supabase Storage or Firebase Admin Storage, with a working /api/share-card route and server-rendered per-match Open Graph previews."
   ],
-  "deploymentRevision": "christmas-2026-sports-visual-refresh-1"
+  "deploymentRevision": "auth-member-sharing-repair-1"
 }

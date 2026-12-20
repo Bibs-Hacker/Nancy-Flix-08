@@ -1844,7 +1844,7 @@ window.FB = (function () {
   <div class="nfx-foot">
     <div class="nfx-now"><span class="nfx-dot"></span><span id="splashStage">LOADING YOUR WATCHLIST</span></div>
     <div class="nfx-meter"><i id="splashBar"></i></div>
-    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.12.2</span></div>
+    <div class="nfx-meta"><b id="splashPct">0%</b><em id="splashStat">BOOT</em><span>V8.12.3</span></div>
   </div>
 </div>
 
@@ -1905,7 +1905,7 @@ window.FB = (function () {
       </div>
       <button type="submit" class="btn primary block" id="regSubmit" style="margin-top:8px" disabled>Create account</button>
     </form>
-    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.12.2 · Firebase sign-in</div>
+    <div class="auth-alt" style="margin-top:12px">or <button type="button" id="guestBtn">Browse as guest ›</button></div><div class="auth-release">v8.12.3 · Firebase sign-in</div>
     <div class="demo-note" id="demoNote">Your account, watchlist and settings are saved on this device and stay available offline. With cloud sign-in on, they also follow you to every device you sign in on. Movies, posters and trailers stream live from TMDB.</div>
   </div>
 </div>
@@ -3526,7 +3526,7 @@ const Admin={
     const d7=Analytics.daily7();const tg=Analytics.topGender();
     const kpi=(l,v,s)=>`<div class="kpi"><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks ${s&&s.demo?'demo':''}">${s?(s.t||s):''}</div></div>`;
     el.innerHTML=`<div class="kpis">
-      ${kpi('Total accounts',Analytics.users().length,{t:'on this device'})}
+      ${kpi('Registered members',Analytics.users().length,{t:window.NFAdminMemberSync?'Firebase Authentication · cloud verified':'Cloud member sync pending'})}
       ${kpi('New today',Analytics.today(),'')}
       ${kpi('Last 7 days',Analytics.since(7),'')}
       ${kpi('Last 30 days',Analytics.since(30),'')}
@@ -3550,6 +3550,7 @@ const Admin={
 /* ---- Admin: user directory ---- */
 Admin.users=function(el){
   el.innerHTML=`<div class="panel-card"><h4>User Directory <button class="btn sm" onclick="Admin.exportCSV()">Export CSV</button></h4>
+    ${window.NFAdminMemberSyncError?`<div class="form-msg show" style="margin:8px 0">Cloud member sync failed: ${esc(window.NFAdminMemberSyncError)}</div>`:window.NFAdminMemberSync?`<div class="form-msg show ok" style="margin:8px 0">Cloud directory: ${Number(window.NFAdminMemberSync.total)||0} Firebase accounts · ${Number(window.NFAdminMemberSync.reconciled)||0} profile records repaired.</div>`:''}
     <div class="toolbar"><input id="uSearch" placeholder="Search name or email…" value="${esc(this.q)}"><select id="uRole"><option value="">All roles</option><option value="admin">Admins</option><option value="member">Members</option></select><select id="uSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
     <div style="overflow-x:auto"><table class="utbl"><thead><tr><th>User</th><th>Email</th><th>Gender</th><th>Joined</th><th>Last login</th><th>Role</th><th>Status</th></tr></thead><tbody id="uBody"></tbody></table></div>
     <div class="pager" id="uPager"></div></div>`;
@@ -3563,7 +3564,7 @@ Admin.users=function(el){
     const slice=list.slice((this.page-1)*this.perPage,this.page*this.perPage);
     const body=document.getElementById('uBody');
     if(!slice.length){body.innerHTML=`<tr><td colspan="7"><div class="state" style="padding:30px">${svg(ICON.empty,'icon lg')}<p>No users match your filters.</p></div></td></tr>`;}
-    else body.innerHTML=slice.map(u=>`<tr style="cursor:pointer" onclick='Admin.userDetail("${u.id}")'><td><div class="u">${u.avatar?`<img src="${u.avatar}">`:`<div class="ph">${esc((u.name||'U')[0])}</div>`}<span>${esc(u.name)}</span></div></td><td>${esc(u.email)}</td><td>${esc(u.gender||'—')}</td><td>${fmtDate(u.createdAt)}</td><td>${u.lastLogin?fmtDT(u.lastLogin):'—'}</td><td>${u.isAdmin?'<span class="badge admin">ADMIN</span>':'<span class="badge ok">MEMBER</span>'}</td><td><span class="badge ok">Active</span></td></tr>`).join('');
+    else body.innerHTML=slice.map(u=>`<tr style="cursor:pointer" onclick='Admin.userDetail("${u.id}")'><td><div class="u">${u.avatar?`<img src="${u.avatar}">`:`<div class="ph">${esc((u.name||'U')[0])}</div>`}<span>${esc(u.name)}</span></div></td><td>${esc(u.email)}</td><td>${esc(u.gender||'—')}</td><td>${fmtDate(u.createdAt)}</td><td>${u.lastLogin?fmtDT(u.lastLogin):'—'}</td><td>${u.isAdmin?'<span class="badge admin">ADMIN</span>':'<span class="badge ok">MEMBER</span>'}</td><td>${u.disabled?'<span class="badge warn">Disabled</span>':(u.emailVerified?'<span class="badge ok">Verified</span>':'<span class="badge warn">Unverified</span>')}</td></tr>`).join('');
     const pg=document.getElementById('uPager');let h='';for(let i=1;i<=pages;i++)h+=`<button class="${i===this.page?'active':''}" data-p="${i}">${i}</button>`;pg.innerHTML=pages>1?h:'';pg.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{this.page=+b.dataset.p;draw();});
   };
   document.getElementById('uSearch').oninput=e=>{this.q=e.target.value;this.page=1;draw();};
@@ -3571,7 +3572,7 @@ Admin.users=function(el){
   document.getElementById('uSort').onchange=e=>{this.sortNewest=e.target.value==='new';draw();};
   draw();
 };
-Admin.userDetail=function(id){const u=Analytics.users().find(x=>x.id===id);if(!u)return;const m=document.getElementById('confirmModal');m.innerHTML=`<button class="modal-close" onclick="closeOverlay('confirmOverlay')">${svg(ICON.close,'icon sm')}</button><div style="text-align:center;margin-bottom:16px">${u.avatar?`<img src="${u.avatar}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto">`:`<div class="ph" style="width:72px;height:72px;border-radius:50%;margin:0 auto;font-size:26px">${esc((u.name||'U')[0])}</div>`}<h3 style="margin-top:10px">${esc(u.name)} ${u.isAdmin?'<span class="badge admin">ADMIN</span>':''}</h3></div><div style="font-size:14px;line-height:2"><div><b>Email:</b> ${esc(u.email)}</div><div><b>Gender:</b> ${esc(u.gender||'—')}</div><div><b>Joined:</b> ${fmtDT(u.createdAt)}</div><div><b>Last login:</b> ${u.lastLogin?fmtDT(u.lastLogin):'—'}</div><div><b>Watchlist items:</b> ${Store.getWatchlist(u.id).length}</div></div>`;openOverlay('confirmOverlay');};
+Admin.userDetail=function(id){const u=Analytics.users().find(x=>x.id===id);if(!u)return;const m=document.getElementById('confirmModal');m.innerHTML=`<button class="modal-close" onclick="closeOverlay('confirmOverlay')">${svg(ICON.close,'icon sm')}</button><div style="text-align:center;margin-bottom:16px">${u.avatar?`<img src="${u.avatar}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto">`:`<div class="ph" style="width:72px;height:72px;border-radius:50%;margin:0 auto;font-size:26px">${esc((u.name||'U')[0])}</div>`}<h3 style="margin-top:10px">${esc(u.name)} ${u.isAdmin?'<span class="badge admin">ADMIN</span>':''}</h3></div><div style="font-size:14px;line-height:2"><div><b>Email:</b> ${esc(u.email)}</div><div><b>Gender:</b> ${esc(u.gender||'—')}</div><div><b>Joined:</b> ${fmtDT(u.createdAt)}</div><div><b>Last login:</b> ${u.lastLogin?fmtDT(u.lastLogin):'—'}</div><div><b>Account status:</b> ${u.disabled?'Disabled':(u.emailVerified?'Verified':'Unverified')}</div><div><b>Watchlist items:</b> ${Store.getWatchlist(u.id).length}</div></div>`;openOverlay('confirmOverlay');};
 Admin.exportCSV=function(){
   const rows=[['Name','Email','Gender','Joined','Last login','Role']].concat(Analytics.users().map(u=>[u.name,u.email,u.gender||'',new Date(u.createdAt).toISOString(),u.lastLogin?new Date(u.lastLogin).toISOString():'',u.isAdmin?'admin':'member']));
   const csv=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
@@ -4459,10 +4460,12 @@ function runSplash(){
   setTimeout(function(){ if(!closed){ closed=true; done(); } },dur+900);
 }
 let splashDone=false;
-function finishSplash(){
+async function finishSplash(){
   if(splashDone)return;
   splashDone=true;
   try{SplashRotator.stop();}catch(e){}
+  /* Keep the splash covering the auth/app layers until the cloud session check settles. */
+  try{ await resumeSession(); }catch(e){ try{backToAuth('login');}catch(ignore){} }
   try{SplashAudio.fade(.45);}catch(e){}
   const sp=document.getElementById('splash');
   if(sp){
@@ -4472,37 +4475,32 @@ function finishSplash(){
     setTimeout(()=>{try{sp.remove();}catch(e){sp.style.display='none';}},700);
   }
   document.body.classList.remove('noscroll');
-  setTimeout(()=>{
-    resumeSession();
-    if(!LS.get('langChosen') && !LANG_META[LS.get('lang',null)]) setTimeout(()=>{try{Lang.open(true);}catch(e){}},320);
-  },460);
+  if(!LS.get('langChosen') && !LANG_META[LS.get('lang',null)]) setTimeout(()=>{try{Lang.open(true);}catch(e){}},320);
 }
 
 async function resumeSession(){
-  if(State.guest)return;
+  if(State.guest)return true;
   const sid=Store.session();
   const local=(sid&&Store.users().find(x=>x.id===sid))||null;
   if(HAS_BACKEND&&window.SBX){
-    if(!local)backToAuth('login'); // Never leave a blank screen while Firebase loads.
-    try{ const ok = CONFIG.BACKEND==="firebase" ? await FB.resume() : await SBX.resume(); if(ok) return; }catch(e){}
-    /* an update or a flaky network must never sign you out: keep the saved device session */
+    /* Do not render login/register until Firebase/Supabase has resolved its persisted session. */
+    try{ const ok = CONFIG.BACKEND==="firebase" ? await FB.resume() : await SBX.resume(); if(ok) return true; }catch(e){}
+    /* Preserve a previously saved device session if cloud restoration is temporarily unavailable. */
     if(local){
-      try{ Auth._enter(local); }catch(e){ backToAuth('login'); return; }
-      /* Saved device session restored silently. A slow cloud answer is not an offline state. */
-      return;
+      try{ Auth._enter(local); return true; }catch(e){ backToAuth('login'); return false; }
     }
-    if(State.guest)return;
-    backToAuth('login'); return;
+    if(State.guest)return true;
+    backToAuth('login'); return false;
   }
-  if(local){Auth._enter(local);return;}
-  backToAuth('login');
+  if(local){Auth._enter(local);return true;}
+  backToAuth('login');return false;
 }
 
 /* =====================================================================
    v5 — soft light theme helpers · update centre · 3-tier Premium ·
         Live TV · Live Football · cross-device entitlement · test mode
    ===================================================================== */
-const APP_VERSION = '8.12.2';
+const APP_VERSION = '8.12.3';
 const WHATS_NEW = [
   'Christmas 2026 seasonal experience with snowfall, festive lights and optional bell sound effects',
   'Removed the unavailable MovieBox Movies workspace; the existing TMDB movie experience remains',
@@ -8032,13 +8030,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   async function pullAdmin(){
     if(!HAS_BACKEND||!State.user||!State.user.isAdmin) return;
     try{
-      var profs = await call('/rest/v1/profiles?select=*&order=created_at.desc&limit=500');
-      if(profs&&profs.length){
-        var users = Store.users().slice();
+      var profs=[];
+      if(CONFIG.BACKEND==='firebase' && window.FB){
+        var idToken=await FB.token();
+        var memberResponse=await fetch('/api/admin-users',{method:'GET',headers:{Authorization:'Bearer '+idToken,'Accept':'application/json'},cache:'no-store'});
+        var memberData=await memberResponse.json().catch(function(){return {};});
+        if(!memberResponse.ok||!memberData.ok)throw new Error(memberData.error||'Could not load registered Firebase members.');
+        profs=memberData.users||[];
+        window.NFAdminMemberSync={total:memberData.total||profs.length,reconciled:memberData.reconciled||0,checkedAt:Date.now()};window.NFAdminMemberSyncError='';window.__nfAdminSyncWarned=false;
+      }else{
+        profs=await call('/rest/v1/profiles?select=*&order=created_at.desc&limit=500');
+      }
+      if(profs){
+        var users = CONFIG.BACKEND==='firebase' ? [] : Store.users().slice();
         profs.forEach(function(p){
           var i = users.findIndex(function(u){ return u.id===p.id; });
-          var rec = {id:p.id,name:p.name||p.email,email:(p.email||'').toLowerCase(),gender:p.gender||'',avatar:p.avatar||null,createdAt:p.created_at?new Date(p.created_at).getTime():Date.now(),isAdmin:(CONFIG.ADMIN_EMAILS||[]).includes(String(p.email||'').toLowerCase()),settings:p.settings||{}};
-          if(i>=0) users[i]=Object.assign({},rec,{pwHash:users[i].pwHash||''}); else users.push(rec);
+          var joined=p.created_at||p.createdAt||p.creationTime;
+          var last=p.last_sign_in||p.lastSignInTime||p.last_login||p.lastLogin;
+          var rec = {id:p.id,name:p.name||p.email,email:(p.email||'').toLowerCase(),gender:p.gender||'unspecified',avatar:p.avatar||null,createdAt:joined?(typeof joined==='number'?joined:new Date(joined).getTime()):Date.now(),lastLogin:last?(typeof last==='number'?last:new Date(last).getTime()):0,isAdmin:!!p.isAdmin||!!p.is_admin||(CONFIG.ADMIN_EMAILS||[]).includes(String(p.email||'').toLowerCase()),disabled:!!p.disabled,emailVerified:!!p.emailVerified,settings:p.settings||{}};
+          if(i>=0) users[i]=Object.assign({},users[i],rec,{pwHash:users[i].pwHash||''}); else users.push(rec);
         });
         Store.saveUsers(users);
       }
@@ -8048,7 +8058,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         Store.setInbox(inbox);
       }
       if(State.view==='admin'){ try{ Admin.render(); }catch(e){} }
-    }catch(e){}
+    }catch(e){
+      window.NFAdminMemberSyncError=String(e&&e.message||e||'Member sync failed');
+      if(State.view==='admin'&&!window.__nfAdminSyncWarned){window.__nfAdminSyncWarned=true;try{Toast.show('Member directory unavailable',window.NFAdminMemberSyncError,'warn',6500);}catch(ignore){}}
+    }
   }
 
   /* ---------- hook the app's own Sync ---------- */
@@ -8459,14 +8472,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
   }
 
-  function upload(blob) {
+  function upload(blob, match) {
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 9000);
     return toDataUrl(blob).then(function (data) {
-      return fetch('api/share-card', {
+      return fetch('/api/share-card', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: data }),
+        body: JSON.stringify({ data: data, match: { home: match.home, away: match.away, comp: match.comp, venue: match.venue, when: match.when ? match.when.toISOString() : '', matchId: match.matchId, leagueId: match.leagueId } }),
         signal: ctl.signal
       });
     }).then(function (r) {
@@ -8488,7 +8501,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if (!canvas) throw new Error('canvas');
       var blob = await toBlob(canvas);
       if (!blob) throw new Error('encode');
-      var id = await upload(blob);
+      var id = await upload(blob, o);
       var url = location.origin + '/s/' + id;
       cache[k] = url;
       try { NF6._shareCache = cache; } catch (e) {}
@@ -8742,8 +8755,11 @@ async function ensureProfile(fu, extra) {
     await setDoc(ref, base, { merge: true });
     snap = await getDoc(ref);
   } else {
-    try { await setDoc(ref, { last_login: Date.now() }, { merge: true }); } catch (e) {}
+    /* A last-login write is useful but must not block an otherwise valid sign-in. */
+    try { await setDoc(ref, { last_login: Date.now() }, { merge: true }); } catch (e) { console.warn('NANCYFLIX profile last_login update failed:', e && e.code || e); }
+    snap = await getDoc(ref);
   }
+  if (!snap.exists()) throw new Error('Your account is signed in, but its member profile could not be saved. Check your connection and sign in again.');
   return await buildUser(fu, snap.data());
 }
 let enteredUid = '';
@@ -8865,7 +8881,9 @@ async function register(o) {
   let cred;
   try { cred = await createUserWithEmailAndPassword(auth, email, String(o.password || '')); } catch (e) { fail(e); }
   try { await updateProfile(cred.user, { displayName: o.name || '' }); } catch (e) {}
-  const user = await ensureProfile(cred.user, o);
+  let user;
+  try { user = await ensureProfile(cred.user, o); }
+  catch (e) { const err=new Error('Your Firebase account was created, but its member profile could not be saved yet. Your account is safe—do not register again. Sign in with the same email and password after checking your connection; NancyFlix will retry profile setup.');err.code=(e&&e.code)||'profile-save-failed';throw err; }
   enter(user);
   try { Noti.add('Welcome to NANCYFLIX, ' + String(user.name || '').split(' ')[0] + '!', 'Your account now syncs on every device.', 'ok', { toast: true }); } catch (e) {}
   try { Auth._welcomeEmail(user); } catch (e) {}
