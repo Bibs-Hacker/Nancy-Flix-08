@@ -4,6 +4,7 @@
  */
 const services = Object.freeze({
  'auth-code':()=>require('../lib/handlers/auth-code'),
+ 'admin-users':()=>require('../lib/handlers/admin-users'),
  discovery:()=>require('../lib/handlers/discovery'),
  entitlement:()=>require('../lib/handlers/entitlement'),
  'football-alt':()=>require('../lib/handlers/football-alt'),
